@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priorizador RICE · PM Toolkit</title>
+<meta name="description" content="Priorizador RICE gratuito y en español: puntúa tus iniciativas por alcance, impacto, confianza y esfuerzo, y obtén un ranking que puedes exportar.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paepsilon.github.io/pm-toolkit/priorizador-rice/">
+<meta property="og:title" content="Priorizador RICE · PM Toolkit">
+<meta property="og:description" content="Puntúa tus iniciativas y decide qué hacer primero. Gratis, en español y sin registro.">
+<meta property="og:image" content="https://paepsilon.github.io/pm-toolkit/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#f5f6fa; --panel:#fff; --ink:#1f2330; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#4f46e5; --accent-soft:#eef2ff; --red:#dc2626;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px}
+button:hover{border-color:#c7cad3}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;width:100%}
+input:focus,select:focus{outline:2px solid #a5b4fc;border-color:var(--accent)}
+input[aria-invalid=true]{border-color:var(--red);background:#fef2f2}
+
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{background:#141827;color:#d6d9e3;padding:20px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.back{color:#a3a9bd;font-size:12px;text-decoration:none;margin-bottom:-8px}
+.back:hover{color:#fff}
+.brand{font-size:20px;color:#fff;letter-spacing:.3px}
+.brand b{color:#a5b4fc}
+.brand small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#a3a9bd;margin-top:2px}
+.proj label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a3a9bd}
+.proj select{margin:6px 0;background:#1f2437;color:#fff;border-color:#2c3350}
+.proj .row{display:flex;gap:6px}
+.proj button,.foot button{background:#1f2437;border-color:#2c3350;color:#d6d9e3;font-size:12px;padding:5px 8px}
+.proj button:hover,.foot button:hover{border-color:#4b5578}
+.formula{background:#1f2437;border:1px solid #2c3350;border-radius:10px;padding:12px;text-align:center;line-height:1.5}
+.formula b{color:#fff}
+.formula .den{border-top:1px solid #6b7494;margin-top:4px;padding-top:4px}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+
+main{padding:28px 36px 60px;max-width:1200px;width:100%}
+h1{margin:4px 0 6px;font-size:26px}
+h2{margin:0;font-size:17px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.help{color:var(--muted);margin:0 0 20px;max-width:760px;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.cardh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cardh label{display:flex;align-items:center;gap:8px;color:var(--muted);white-space:nowrap}
+.empty{color:var(--muted);margin:0;line-height:1.5}
+.sub{color:var(--muted);font-size:12px;margin:2px 0 0}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th small{display:block;font-weight:400}
+td{padding:6px;border-bottom:1px solid #f1f2f5}
+.c-num{width:112px}.c-sel{width:142px}.c-score{width:92px;text-align:right}.c-x{width:36px}
+td.c-score{font-weight:700;font-variant-numeric:tabular-nums}
+.x{border:0;background:transparent;color:#6b7280;font-size:18px;line-height:1;padding:4px 8px}
+.x:hover{color:var(--red)}
+.addbox{display:flex;gap:8px;margin-top:14px}
+.addbox input{flex:1}
+
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.rank li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.pos{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.rname{font-weight:600;overflow-wrap:anywhere}
+.rscore{font-weight:700;font-variant-numeric:tabular-nums}
+.track{grid-column:2/-1;height:10px}
+.bar{height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.calc{grid-column:2/-1;color:var(--muted);font-size:12px}
+.flag{display:inline-block;font-size:11px;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 6px;margin-left:6px}
+.pending{margin:16px 0 0;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 14px;line-height:1.5;overflow-wrap:anywhere}
+
+.guide summary{cursor:pointer;font-weight:600;font-size:15px}
+.guide dl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;line-height:1.5;margin:16px 0}
+.guide dt{font-weight:600}
+.guide dd{margin:0;color:#4b5563}
+.guide p{line-height:1.6;margin:8px 0}
+
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#141827;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+#toast.show{opacity:1}
+
+@media (max-width:1080px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+  td{display:block;border:0;padding:0;width:auto!important}
+  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  td.c-name{grid-column:1/-1}
+  td.c-score{text-align:left;font-size:18px}
+  td.c-x{text-align:right;align-self:end}
+  td.c-x::before{display:none}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto}
+  main{padding:20px 16px 40px}
+  .guide dl{grid-template-columns:1fr;gap:4px}
+  .guide dd{margin-bottom:10px}
+}
+@media (max-width:480px){.addbox{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side"></aside>
+  <main>
+    <header>
+      <span class="kicker">Priorización</span>
+      <h1>Priorizador RICE</h1>
+      <p class="help">Añade tus iniciativas, estima los cuatro factores y mira cómo se ordenan. El ranking se actualiza mientras escribes. Todo se guarda en este navegador.</p>
+    </header>
+
+    <section class="card">
+      <div class="cardh">
+        <h2>Iniciativas</h2>
+        <label>Alcance medido por
+          <select id="period">
+            <option value="mes">mes</option>
+            <option value="trimestre">trimestre</option>
+            <option value="año">año</option>
+          </select>
+        </label>
+      </div>
+      <div id="table"></div>
+      <form class="addbox" id="addForm">
+        <input id="newName" aria-label="Nombre de la nueva iniciativa" placeholder="Nueva iniciativa, por ejemplo: rediseñar el registro" maxlength="200">
+        <button class="primary" type="submit">Añadir</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="cardh">
+        <h2>Ranking</h2>
+        <button data-action="copy">Copiar ranking</button>
+      </div>
+      <div id="ranking"></div>
+    </section>
+
+    <details class="card guide" id="guide">
+      <summary>Cómo puntuar cada factor</summary>
+      <dl>
+        <dt>Alcance</dt>
+        <dd>Cuántas personas notarán el cambio en el periodo elegido. Usa datos reales si los tienes, y el mismo periodo para todas las iniciativas.</dd>
+        <dt>Impacto</dt>
+        <dd>Cuánto mueve tu objetivo en cada persona alcanzada: 3 masivo, 2 alto, 1 medio, 0,5 bajo y 0,25 mínimo. Elige un único objetivo para toda la lista.</dd>
+        <dt>Confianza</dt>
+        <dd>Cuánto te fías de tus estimaciones: 100% si tienes datos que las respaldan, 80% si solo tienes datos de una parte y 50% si es sobre todo intuición.</dd>
+        <dt>Esfuerzo</dt>
+        <dd>Trabajo total de todo el equipo en personas-mes: producto, diseño y desarrollo. Dos personas durante medio mes suman 1. Tiene que ser mayor que 0.</dd>
+      </dl>
+      <p><b>La puntuación ayuda a decidir, pero no decide por ti.</b> Solo sirve para comparar iniciativas de la misma lista. Puede haber buenas razones para cambiar el orden, como una dependencia, un requisito legal o un compromiso con un cliente. Si lo cambias, anota el motivo.</p>
+      <p>El método RICE lo creó Sean McBride y su equipo en Intercom. Esta herramienta es independiente y no está afiliada a Intercom.</p>
+    </details>
+  </main>
+</div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ Estado y almacenamiento ============ */
+const KEY = 'priorizador-rice-v1';
+const IMPACTS = [[3, 'Masivo (3)'], [2, 'Alto (2)'], [1, 'Medio (1)'], [0.5, 'Bajo (0,5)'], [0.25, 'Mínimo (0,25)']];
+const CONFIDENCES = [[100, 'Alta (100%)'], [80, 'Media (80%)'], [50, 'Baja (50%)']];
+const PERIODS = ['mes', 'trimestre', 'año'];
+let S;
+
+const $ = id => document.getElementById(id);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = () => S.lists[S.currentId];
+
+const newItem = name => ({id: uid(), name, reach: null, impact: 1, confidence: 80, effort: null});
+const newList = name => ({id: uid(), name, period: 'trimestre', items: []});
+
+// Reconstruye una lista guardada o importada: solo acepta campos conocidos y crea ids nuevos
+function cleanList(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.items)) throw new Error('Formato no válido');
+  const num = v => typeof v === 'number' && Number.isFinite(v) ? v : null;
+  const pick = (v, options, def) => options.some(o => o[0] === v) ? v : def;
+  const list = newList(String(data.name || 'Lista importada').slice(0, 100));
+  if (PERIODS.includes(data.period)) list.period = data.period;
+  list.items = data.items.filter(x => x && typeof x === 'object').map(x => ({
+    id: uid(),
+    name: String(x.name ?? '').slice(0, 200),
+    reach: num(x.reach),
+    impact: pick(x.impact, IMPACTS, 1),
+    confidence: pick(x.confidence, CONFIDENCES, 80),
+    effort: num(x.effort)
+  }));
+  return list;
+}
+
+function load() {
+  S = {lists: {}, currentId: null};
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    for (const [id, data] of Object.entries(saved.lists)) {
+      const list = cleanList(data);
+      S.lists[list.id] = list;
+      if (id === saved.currentId) S.currentId = list.id;
+    }
+  } catch (e) { /* primera visita o datos dañados: se empieza con una lista vacía */ }
+  if (!Object.keys(S.lists).length) addList(newList('Mi primera lista'));
+  if (!S.lists[S.currentId]) S.currentId = Object.keys(S.lists)[0];
+}
+function addList(list) { S.lists[list.id] = list; S.currentId = list.id; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('No se ha podido guardar en este navegador. Descarga una copia para no perder los cambios.'); }
+}
+
+/* ============ Cálculo ============ */
+const validReach = v => v !== null && v >= 0;
+const validEffort = v => v !== null && v > 0;
+
+function score(x) {
+  if (!validReach(x.reach) || !validEffort(x.effort)) return null;
+  const s = x.reach * x.impact * (x.confidence / 100) / x.effort;
+  return Number.isFinite(s) ? s : null;
+}
+
+// Las iniciativas empatadas comparten posición (1, 2, 2, 4)
+function ranked(list) {
+  const rows = list.items.map(x => ({x, s: score(x)})).filter(r => r.s !== null).sort((a, b) => b.s - a.s);
+  const tie = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b));
+  rows.forEach((r, i) => { r.pos = i && tie(r.s, rows[i - 1].s) ? rows[i - 1].pos : i + 1; });
+  return rows;
+}
+
+const fmtNum = n => new Intl.NumberFormat('es-ES', {maximumFractionDigits: 4}).format(n);
+const fmtScore = n => new Intl.NumberFormat('es-ES', n !== 0 && n < 1 ? {maximumSignificantDigits: 2} : {maximumFractionDigits: 1}).format(n);
+const label = x => x.name.trim() || 'Sin nombre';
+
+/* ============ Pantalla ============ */
+function renderSide() {
+  $('side').innerHTML = `
+    <a class="back" href="../">← PM Toolkit</a>
+    <div class="brand">Priorizador <b>RICE</b><small>Qué hacer primero</small></div>
+    <div class="proj">
+      <label for="listSel">Lista</label>
+      <select id="listSel">${Object.values(S.lists).map(l => `<option value="${l.id}" ${l.id === S.currentId ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
+      <div class="row"><button data-action="list-new">+ Nueva</button><button data-action="list-rename">Renombrar</button><button data-action="list-del">Borrar</button></div>
+    </div>
+    <div class="formula"><b>Alcance × Impacto × Confianza</b><div class="den"><b>Esfuerzo</b></div></div>
+    <div class="foot">
+      <button data-action="export-csv">Exportar a Excel (.csv)</button>
+      <button data-action="export-json">Guardar copia (.json)</button>
+      <button data-action="import-json">Importar copia (.json)</button>
+      <button data-action="example">Cargar lista de ejemplo</button>
+    </div>`;
+}
+
+const options = (opts, value) => opts.map(([v, t]) => `<option value="${v}" ${v === value ? 'selected' : ''}>${t}</option>`).join('');
+
+function renderTable() {
+  const list = L();
+  $('period').value = list.period;
+  if (!list.items.length) {
+    $('table').innerHTML = `<p class="empty">Todavía no hay iniciativas. Añade la primera aquí debajo o <button data-action="example">carga el ejemplo</button> para ver cómo funciona.</p>`;
+    return;
+  }
+  $('table').innerHTML = `<table>
+    <thead><tr>
+      <th>Iniciativa</th>
+      <th class="c-num">Alcance<small>personas / ${list.period}</small></th>
+      <th class="c-sel">Impacto<small>por persona</small></th>
+      <th class="c-sel">Confianza<small>en la estimación</small></th>
+      <th class="c-num">Esfuerzo<small>personas-mes</small></th>
+      <th class="c-score">RICE</th>
+      <th class="c-x"><span aria-hidden="true"></span></th>
+    </tr></thead>
+    <tbody>${list.items.map(x => {
+      const of = esc(label(x));
+      return `<tr data-id="${x.id}">
+        <td class="c-name" data-label="Iniciativa"><input data-field="name" value="${esc(x.name)}" maxlength="200" aria-label="Nombre de la iniciativa"></td>
+        <td class="c-num" data-label="Alcance (personas / ${list.period})"><input data-field="reach" type="number" min="0" step="any" inputmode="decimal" value="${x.reach ?? ''}" aria-label="Alcance de ${of}" aria-invalid="${x.reach !== null && !validReach(x.reach)}"></td>
+        <td class="c-sel" data-label="Impacto"><select data-field="impact" aria-label="Impacto de ${of}">${options(IMPACTS, x.impact)}</select></td>
+        <td class="c-sel" data-label="Confianza"><select data-field="confidence" aria-label="Confianza de ${of}">${options(CONFIDENCES, x.confidence)}</select></td>
+        <td class="c-num" data-label="Esfuerzo (personas-mes)"><input data-field="effort" type="number" min="0" step="any" inputmode="decimal" value="${x.effort ?? ''}" aria-label="Esfuerzo de ${of}" aria-invalid="${x.effort !== null && !validEffort(x.effort)}"></td>
+        <td class="c-score" data-label="RICE" data-score>${score(x) === null ? '—' : fmtScore(score(x))}</td>
+        <td class="c-x"><button class="x" data-action="del" data-id="${x.id}" title="Eliminar" aria-label="Eliminar ${of}">×</button></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+function renderRanking() {
+  const list = L(), rows = ranked(list), pending = list.items.filter(x => score(x) === null);
+  const max = rows.length ? rows[0].s : 0;
+  let html = rows.length
+    ? `<ol class="rank">${rows.map(({x, s, pos}) => `<li>
+        <span class="pos">${pos}</span>
+        <span class="rname">${esc(label(x))}${x.confidence === 50 ? '<span class="flag">Confianza baja: valida antes</span>' : ''}</span>
+        <span class="rscore">${fmtScore(s)}</span>
+        <div class="track" aria-hidden="true"><div class="bar" style="width:${max > 0 ? s / max * 100 : 0}%"></div></div>
+        <span class="calc">${fmtNum(x.reach)} × ${fmtNum(x.impact)} × ${x.confidence}% ÷ ${fmtNum(x.effort)}</span>
+      </li>`).join('')}</ol>`
+    : '<p class="empty">El ranking aparecerá cuando al menos una iniciativa tenga alcance y esfuerzo.</p>';
+  if (pending.length) {
+    html += `<p class="pending"><b>Sin puntuar:</b> ${pending.map(x => esc(label(x))).join(', ')}. Cada iniciativa necesita un alcance de 0 o más y un esfuerzo mayor que 0.</p>`;
+  }
+  $('ranking').innerHTML = html;
+}
+
+function render() { renderSide(); renderTable(); renderRanking(); }
+
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3500);
+}
+
+/* ============ Exportar ============ */
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lista-rice';
+
+// CSV para Excel en español: separador ";" y coma decimal
+function toCSV(list) {
+  const text = v => {
+    let s = String(v);
+    if (/^\s*[=+\-@]/.test(s)) s = "'" + s; // evita que Excel lo interprete como una fórmula
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const num = v => v === null ? '' : String(v).replace('.', ',');
+  const rows = ranked(list);
+  const line = (pos, x, s) => [pos, text(label(x)), num(x.reach), num(x.impact), x.confidence + '%', num(x.effort), s === null ? '' : num(+s.toPrecision(12))].join(';');
+  return '﻿' + [
+    ['Posición', 'Iniciativa', `Alcance (personas/${list.period})`, 'Impacto', 'Confianza', 'Esfuerzo (personas-mes)', 'RICE'].map(text).join(';'),
+    ...rows.map(r => line(r.pos, r.x, r.s)),
+    ...list.items.filter(x => score(x) === null).map(x => line('', x, null))
+  ].join('\r\n');
+}
+
+const toText = list => [`Ranking RICE: ${list.name}`, '', ...ranked(list).map(r => `${r.pos}. ${label(r.x)} (${fmtScore(r.s)})`)].join('\n');
+
+async function copyRanking() {
+  if (!ranked(L()).length) return toast('Todavía no hay iniciativas puntuadas');
+  try { await navigator.clipboard.writeText(toText(L())); toast('Ranking copiado'); }
+  catch (e) { toast('El navegador no ha permitido copiar. Usa la exportación a Excel.'); }
+}
+
+function exampleList() {
+  const list = newList('Ejemplo · App de reservas de pádel');
+  const add = (name, reach, impact, confidence, effort) => list.items.push({id: uid(), name, reach, impact, confidence, effort});
+  add('Pago online al reservar', 4000, 2, 80, 4);
+  add('Recordatorio antes del partido', 5000, 1, 100, 1);
+  add('Invitar a compañeros con un enlace', 3000, 2, 80, 2);
+  add('Recomendador de rivales por nivel', 2000, 3, 50, 5);
+  add('Modo oscuro', 6000, 0.25, 80, 1);
+  return list;
+}
+
+// Analítica anónima (GoatCounter): solo se registra el nombre de la acción, nunca el contenido
+function track(name) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'priorizador-rice/' + name, title: name, event: true}); } catch (e) {}
+}
+
+/* ============ Eventos ============ */
+// No se vuelve a pintar la tabla al escribir, para no perder el foco ni mover las filas
+document.addEventListener('input', e => {
+  const t = e.target, field = t.dataset.field, row = t.closest('tr[data-id]');
+  if (!field || !row) return;
+  const x = L().items.find(i => i.id === row.dataset.id);
+  if (field === 'name') x.name = t.value;
+  else x[field] = t.value === '' ? null : Number(t.value);
+  if (field === 'reach' || field === 'effort') {
+    const ok = field === 'reach' ? validReach : validEffort;
+    t.setAttribute('aria-invalid', t.validity.badInput || (x[field] !== null && !ok(x[field])));
+  }
+  const s = score(x);
+  row.querySelector('[data-score]').textContent = s === null ? '—' : fmtScore(s);
+  save(); renderRanking();
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'listSel') { S.currentId = e.target.value; save(); render(); }
+  else if (e.target.id === 'period') { L().period = e.target.value; save(); renderTable(); }
+});
+
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('newName').value.trim();
+  if (!name) return $('newName').focus();
+  const item = newItem(name);
+  L().items.push(item);
+  $('newName').value = '';
+  save(); renderTable(); renderRanking();
+  track('add');
+  document.querySelector(`tr[data-id="${item.id}"] [data-field=reach]`).focus();
+});
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const action = b.dataset.action, list = L();
+  if (['copy', 'export-csv', 'export-json', 'import-json', 'example', 'list-new'].includes(action)) track(action);
+  switch (action) {
+    case 'del': {
+      const x = list.items.find(i => i.id === b.dataset.id);
+      if (!confirm(`¿Eliminar «${label(x)}»?`)) return;
+      list.items = list.items.filter(i => i !== x);
+      save(); renderTable(); renderRanking(); break;
+    }
+    case 'list-new': {
+      const name = (prompt('Nombre de la nueva lista:', 'Nueva lista') || '').trim();
+      if (name) { addList(newList(name.slice(0, 100))); save(); render(); }
+      break;
+    }
+    case 'list-rename': {
+      const name = (prompt('Nuevo nombre:', list.name) || '').trim();
+      if (name) { list.name = name.slice(0, 100); save(); renderSide(); }
+      break;
+    }
+    case 'list-del':
+      if (!confirm(`¿Borrar la lista «${list.name}»? Esta acción no se puede deshacer.`)) return;
+      delete S.lists[list.id];
+      if (!Object.keys(S.lists).length) addList(newList('Mi primera lista'));
+      S.currentId = Object.keys(S.lists)[0];
+      save(); render(); break;
+    case 'example': addList(exampleList()); save(); render(); toast('Lista de ejemplo cargada'); break;
+    case 'copy': copyRanking(); break;
+    case 'export-csv': download(slug(list.name) + '.csv', toCSV(list), 'text/csv;charset=utf-8'); break;
+    case 'export-json': download(slug(list.name) + '.json', JSON.stringify({tool: 'priorizador-rice', ...list}, null, 2), 'application/json'); break;
+    case 'import-json': $('fileIn').click(); break;
+  }
+});
+
+$('fileIn').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.tool !== 'priorizador-rice') throw new Error('Otra herramienta');
+    const list = cleanList(data);
+    addList(list); save(); render();
+    toast(`Importada «${list.name}»`);
+  } catch (err) { toast('El archivo no es una copia válida del Priorizador RICE'); }
+});
+
+load();
+render();
+</script>
+<script data-goatcounter="https://pm-toolkit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

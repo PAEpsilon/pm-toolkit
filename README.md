@@ -10,6 +10,7 @@ Herramientas gratuitas y en español para Product Managers y equipos de producto
 | Herramienta | Descripción |
 |---|---|
 | [Lean Inception Original](lean-inception-original/) | Las 9 actividades del método original de Lean Inception de Paulo Caroli: visión, es/no es, objetivos, personas, funcionalidades, revisión técnica/negocio/UX, recorridos, secuenciador con validación de reglas y Canvas MVP. Exporta a Markdown y JSON. |
+| [Priorizador RICE](priorizador-rice/) | Puntúa iniciativas por alcance, impacto, confianza y esfuerzo. El ranking se actualiza mientras escribes. Exporta a CSV para Excel y a JSON. |
 
 ## Uso en local
 
