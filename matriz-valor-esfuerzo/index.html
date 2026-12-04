@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz Valor / Esfuerzo · PM Toolkit</title>
+<meta name="description" content="Matriz valor / esfuerzo gratuita y en español: arrastra tus iniciativas a los cuatro cuadrantes (quick wins, grandes apuestas, rellenos y pozos de tiempo) y exporta el resultado.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paepsilon.github.io/pm-toolkit/matriz-valor-esfuerzo/">
+<meta property="og:title" content="Matriz Valor / Esfuerzo · PM Toolkit">
+<meta property="og:description" content="Encuentra tus quick wins en un minuto. Gratis, en español y sin registro.">
+<meta property="og:image" content="https://paepsilon.github.io/pm-toolkit/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#f5f6fa; --panel:#fff; --ink:#1f2330; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#4f46e5; --accent-soft:#eef2ff; --red:#dc2626;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px}
+button:hover{border-color:#c7cad3}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;width:100%}
+input:focus,select:focus{outline:2px solid #a5b4fc;border-color:var(--accent)}
+input[aria-invalid=true]{border-color:var(--red);background:#fef2f2}
+
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{background:#141827;color:#d6d9e3;padding:20px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.back{color:#a3a9bd;font-size:12px;text-decoration:none;margin-bottom:-8px}
+.back:hover{color:#fff}
+.brand{font-size:20px;color:#fff;letter-spacing:.3px}
+.brand b{color:#a5b4fc}
+.brand small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#a3a9bd;margin-top:2px}
+.proj label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a3a9bd}
+.proj select{margin:6px 0;background:#1f2437;color:#fff;border-color:#2c3350}
+.proj .row{display:flex;gap:6px}
+.proj button,.foot button{background:#1f2437;border-color:#2c3350;color:#d6d9e3;font-size:12px;padding:5px 8px}
+.proj button:hover,.foot button:hover{border-color:#4b5578}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px;line-height:1.3}
+.mini div{border-radius:8px;padding:8px}
+.mini b{display:block;font-size:12px}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+
+main{padding:28px 36px 60px;max-width:1240px;width:100%}
+h1{margin:4px 0 6px;font-size:26px}
+h2{margin:0;font-size:17px}
+h3{margin:0 0 6px;font-size:14px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.help{color:var(--muted);margin:0 0 20px;max-width:760px;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.cardh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cardh .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cardh label{display:flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.cardh label input{width:auto}
+.empty{color:var(--muted);margin:0;line-height:1.5}
+
+.matrix{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+#board{width:100%;max-width:760px;height:auto;display:block;user-select:none;-webkit-user-select:none}
+.dot{cursor:grab;touch-action:none;outline:none}
+.dot:focus-visible .face{stroke:#141827;stroke-width:3}
+.dot.dragging{cursor:grabbing}
+.tray{margin-top:12px;border:1px dashed #c7cad3;border-radius:10px;padding:10px 12px}
+.tray p{margin:0 0 8px;color:var(--muted);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px 4px 4px;cursor:grab;touch-action:none;max-width:100%}
+.chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.num{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+.ghost{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(20,24,39,.25)}
+
+.quads{display:flex;flex-direction:column;gap:10px}
+.quad{border-radius:10px;padding:10px 12px;border:1px solid}
+.quad h3 small{font-weight:400;color:var(--muted)}
+.quad ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.quad li{display:flex;gap:8px;align-items:flex-start;line-height:1.35;overflow-wrap:anywhere}
+.quad li small{color:var(--muted);white-space:nowrap}
+.quad .none{color:var(--muted);font-size:12px;margin:0}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th small{display:block;font-weight:400}
+td{padding:6px;border-bottom:1px solid #f1f2f5}
+.c-n{width:36px}.c-num{width:112px}.c-q{width:170px}.c-x{width:36px}
+.x{border:0;background:transparent;color:#6b7280;font-size:18px;line-height:1;padding:4px 8px}
+.x:hover{color:var(--red)}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.addbox{display:flex;gap:8px;margin-top:14px}
+.addbox input{flex:1}
+
+.guide summary{cursor:pointer;font-weight:600;font-size:15px}
+.guide dl{display:grid;grid-template-columns:140px 1fr;gap:10px 14px;line-height:1.5;margin:16px 0}
+.guide dt{font-weight:600}
+.guide dd{margin:0;color:#4b5563}
+.guide p{line-height:1.6;margin:8px 0}
+
+dialog{border:1px solid var(--line);border-radius:12px;padding:20px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(20,24,39,.45)}
+dialog h2{margin-bottom:8px}
+dialog p{color:var(--muted);line-height:1.5;margin:0 0 12px}
+dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#141827;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:20}
+#toast.show{opacity:1}
+
+@media (max-width:1180px){.matrix{grid-template-columns:minmax(0,1fr)}.quads{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto}
+  main{padding:20px 16px 40px}
+  .guide dl{grid-template-columns:1fr;gap:4px}
+  .guide dd{margin-bottom:10px}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;position:relative}
+  td{display:block;border:0;padding:0;width:auto!important}
+  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  td.c-n{display:none}
+  td.c-name{grid-column:1/-1;padding-right:36px}
+  td.c-q::before,td.c-x::before{display:none}
+  td.c-x{position:absolute;top:8px;right:8px}
+}
+@media (max-width:560px){.quads{grid-template-columns:1fr}.addbox{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side"></aside>
+  <main>
+    <header>
+      <span class="kicker">Priorización</span>
+      <h1>Matriz Valor / Esfuerzo</h1>
+      <p class="help">Añade tus iniciativas y arrástralas a la matriz según el valor que aportan y el esfuerzo que cuestan. Verás al momento cuáles son tus quick wins. También puedes escribir los valores en la tabla. Todo se guarda en este navegador.</p>
+    </header>
+
+    <section class="card">
+      <div class="cardh">
+        <h2>Matriz</h2>
+        <div class="tools">
+          <label><input type="checkbox" id="showNames" checked> Mostrar nombres</label>
+          <button data-action="copy">Copiar resumen</button>
+          <button data-action="export-png">Descargar imagen</button>
+        </div>
+      </div>
+      <div class="matrix">
+        <div>
+          <svg id="board" viewBox="0 0 640 600" role="group" aria-label="Matriz valor / esfuerzo" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"></svg>
+          <div id="tray"></div>
+        </div>
+        <div class="quads" id="quads"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardh"><h2>Iniciativas</h2></div>
+      <div id="table"></div>
+      <form class="addbox" id="addForm">
+        <input id="newName" aria-label="Nombre de la nueva iniciativa" placeholder="Nueva iniciativa, por ejemplo: rediseñar el registro" maxlength="200">
+        <button class="primary" type="submit">Añadir</button>
+      </form>
+    </section>
+
+    <details class="card guide">
+      <summary>Cómo usar la matriz</summary>
+      <dl>
+        <dt>Valor</dt>
+        <dd>Cuánto acerca la iniciativa a vuestro objetivo: para los usuarios, para el negocio o para los dos. Elige un único objetivo para toda la lista.</dd>
+        <dt>Esfuerzo</dt>
+        <dd>Trabajo total del equipo (producto, diseño y desarrollo), incluida la complejidad y el riesgo. No hace falta precisión: basta con compararlas entre sí.</dd>
+        <dt>Quick wins</dt>
+        <dd>Mucho valor y poco esfuerzo. Empieza por aquí.</dd>
+        <dt>Grandes apuestas</dt>
+        <dd>Mucho valor y mucho esfuerzo. Merecen la pena, pero hay que planificarlas y, si se puede, dividirlas en partes más pequeñas.</dd>
+        <dt>Rellenos</dt>
+        <dd>Poco valor y poco esfuerzo. Para huecos entre tareas, sin que quiten sitio a lo importante.</dd>
+        <dt>Pozos de tiempo</dt>
+        <dd>Poco valor y mucho esfuerzo. Descártalas o busca una forma más barata de conseguir lo mismo.</dd>
+      </dl>
+      <p><b>Lo que importa es la posición relativa.</b> Coloca primero la iniciativa que mejor conoces y compara las demás con ella. Funciona mejor en equipo: si alguien la ve en otro cuadrante, hablad de por qué.</p>
+      <p>¿Necesitas más detalle? Puntúa las iniciativas con el <a href="../priorizador-rice/">Priorizador RICE</a> y tráelas aquí con el botón «Traer del Priorizador RICE».</p>
+    </details>
+  </main>
+</div>
+
+<dialog id="riceDlg">
+  <form method="dialog">
+    <h2>Traer del Priorizador RICE</h2>
+    <p>Se añadirán a esta lista los nombres de las iniciativas que todavía no estén en ella. Después, colócalas en la matriz.</p>
+    <label for="riceSel">Lista de RICE</label>
+    <select id="riceSel"></select>
+    <div class="row"><button value="cancel">Cancelar</button><button class="primary" value="ok">Traer iniciativas</button></div>
+  </form>
+</dialog>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ Estado y almacenamiento ============ */
+const KEY = 'matriz-valor-esfuerzo-v1';
+const RICE_KEY = 'priorizador-rice-v1';
+const QUADS = {
+  qw:   {name: 'Quick wins',       hint: 'Hazlas ya',               bg: '#dcfce7', line: '#86efac', ink: '#166534'},
+  big:  {name: 'Grandes apuestas', hint: 'Planifícalas',            bg: '#e0e7ff', line: '#a5b4fc', ink: '#3730a3'},
+  fill: {name: 'Rellenos',         hint: 'Si sobra tiempo',         bg: '#f3f4f6', line: '#d1d5db', ink: '#374151'},
+  pit:  {name: 'Pozos de tiempo',  hint: 'Evítalas o replantéalas', bg: '#fee2e2', line: '#fca5a5', ink: '#991b1b'}
+};
+const ORDER = ['qw', 'big', 'fill', 'pit'];
+let S;
+
+const $ = id => document.getElementById(id);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = () => S.lists[S.currentId];
+const valid = v => Number.isInteger(v) && v >= 1 && v <= 10;
+
+const newItem = name => ({id: uid(), name, value: null, effort: null});
+const newList = name => ({id: uid(), name, items: []});
+
+// Reconstruye una lista guardada o importada: solo acepta campos conocidos y crea ids nuevos
+function cleanList(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.items)) throw new Error('Formato no válido');
+  const num = v => valid(v) ? v : null;
+  const list = newList(String(data.name || 'Lista importada').slice(0, 100));
+  list.items = data.items.filter(x => x && typeof x === 'object').map(x => ({
+    id: uid(), name: String(x.name ?? '').slice(0, 200), value: num(x.value), effort: num(x.effort)
+  }));
+  return list;
+}
+
+function load() {
+  S = {lists: {}, currentId: null, showNames: true};
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    for (const [id, data] of Object.entries(saved.lists)) {
+      const list = cleanList(data);
+      S.lists[list.id] = list;
+      if (id === saved.currentId) S.currentId = list.id;
+    }
+    if (saved.showNames === false) S.showNames = false;
+  } catch (e) { /* primera visita o datos dañados: se empieza con una lista vacía */ }
+  if (!Object.keys(S.lists).length) addList(newList('Mi primera matriz'));
+  if (!S.lists[S.currentId]) S.currentId = Object.keys(S.lists)[0];
+}
+function addList(list) { S.lists[list.id] = list; S.currentId = list.id; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('No se ha podido guardar en este navegador. Descarga una copia para no perder los cambios.'); }
+}
+
+/* ============ Cálculo ============ */
+const placed = x => valid(x.value) && valid(x.effort);
+// La línea divisoria está en 5,5: de 6 a 10 es valor alto; de 1 a 5, esfuerzo bajo
+const quad = x => !placed(x) ? null : x.value >= 6 ? (x.effort <= 5 ? 'qw' : 'big') : (x.effort <= 5 ? 'fill' : 'pit');
+const label = x => x.name.trim() || 'Sin nombre';
+const numOf = x => L().items.indexOf(x) + 1;
+
+// Dentro de cada cuadrante, primero lo que más valor da por unidad de esfuerzo
+function grouped(list) {
+  const g = {qw: [], big: [], fill: [], pit: []};
+  list.items.filter(placed).forEach(x => g[quad(x)].push(x));
+  for (const k of ORDER) g[k].sort((a, b) => b.value / b.effort - a.value / a.effort || b.value - a.value);
+  return g;
+}
+
+/* ============ Geometría de la matriz ============ */
+const G = {left: 64, top: 44, w: 560, h: 480, vh: 600};
+const xOf = e => G.left + (e - 0.5) / 10 * G.w;
+const yOf = v => G.top + (10.5 - v) / 10 * G.h;
+const clamp = n => Math.min(10, Math.max(1, n));
+
+// Convierte un punto de la pantalla en valor y esfuerzo (enteros de 1 a 10); null si cae fuera
+function pointToCell(clientX, clientY, strict) {
+  const r = $('board').getBoundingClientRect();
+  const sx = (clientX - r.left) * 640 / r.width, sy = (clientY - r.top) * G.vh / r.height;
+  const inside = sx >= G.left && sx <= G.left + G.w && sy >= G.top && sy <= G.top + G.h;
+  if (strict && !inside) return null;
+  return {effort: clamp(Math.round(0.5 + (sx - G.left) / G.w * 10)), value: clamp(Math.round(10.5 - (sy - G.top) / G.h * 10))};
+}
+
+/* ============ Pantalla ============ */
+function renderSide() {
+  $('side').innerHTML = `
+    <a class="back" href="../">← PM Toolkit</a>
+    <div class="brand">Matriz <b>Valor / Esfuerzo</b><small>Qué hacer primero</small></div>
+    <div class="proj">
+      <label for="listSel">Matriz</label>
+      <select id="listSel">${Object.values(S.lists).map(l => `<option value="${l.id}" ${l.id === S.currentId ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
+      <div class="row"><button data-action="list-new">+ Nueva</button><button data-action="list-rename">Renombrar</button><button data-action="list-del">Borrar</button></div>
+    </div>
+    <div class="mini" aria-hidden="true">${['qw', 'big', 'fill', 'pit'].map(k => `<div style="background:${QUADS[k].bg};color:${QUADS[k].ink}"><b>${QUADS[k].name}</b>${QUADS[k].hint}</div>`).join('')}</div>
+    <div class="foot">
+      <button data-action="from-rice">Traer del Priorizador RICE</button>
+      <button data-action="export-csv">Exportar a Excel (.csv)</button>
+      <button data-action="export-json">Guardar copia (.json)</button>
+      <button data-action="import-json">Importar copia (.json)</button>
+      <button data-action="example">Cargar matriz de ejemplo</button>
+    </div>`;
+}
+
+function boardSVG(list, showNames) {
+  const hw = G.w / 2, hh = G.h / 2, {left: l, top: t, w, h} = G;
+  const rect = (k, x, y) => `<rect x="${x}" y="${y}" width="${hw}" height="${hh}" fill="${QUADS[k].bg}"/>`;
+  // El nombre de cada cuadrante va fuera de la matriz, para que nunca lo tape un punto
+  const qlabel = (k, x, y, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${QUADS[k].ink}"><tspan font-size="14" font-weight="700">${QUADS[k].name}</tspan><tspan font-size="12"> · ${QUADS[k].hint}</tspan></text>`;
+  let s = rect('qw', l, t) + rect('big', l + hw, t) + rect('fill', l, t + hh) + rect('pit', l + hw, t + hh);
+  s += `<line x1="${l + hw}" y1="${t}" x2="${l + hw}" y2="${t + h}" stroke="#9ca3af" stroke-dasharray="4 4"/>`;
+  s += `<line x1="${l}" y1="${t + hh}" x2="${l + w}" y2="${t + hh}" stroke="#9ca3af" stroke-dasharray="4 4"/>`;
+  s += qlabel('qw', l, t - 14, 'start') + qlabel('big', l + w, t - 14, 'end');
+  s += qlabel('fill', l, t + h + 42, 'start') + qlabel('pit', l + w, t + h + 42, 'end');
+  for (let i = 1; i <= 10; i++) {
+    s += `<text x="${l - 8}" y="${yOf(i) + 4}" text-anchor="end" font-size="11" fill="#6b7280">${i}</text>`;
+    s += `<text x="${xOf(i)}" y="${t + h + 18}" text-anchor="middle" font-size="11" fill="#6b7280">${i}</text>`;
+  }
+  s += `<text transform="translate(20 ${t + hh}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2330">Valor →</text>`;
+  s += `<text x="${l + hw}" y="${t + h + 68}" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2330">Esfuerzo →</text>`;
+
+  // Si varias iniciativas caen en la misma casilla, se apilan en vertical
+  const cells = {};
+  list.items.filter(placed).forEach(x => (cells[x.value + ',' + x.effort] ||= []).push(x));
+  for (const group of Object.values(cells)) {
+    const gap = group.length > 1 ? Math.min(22, 44 / (group.length - 1)) : 0;
+    group.forEach((x, k) => {
+      const cx = xOf(x.effort), cy = yOf(x.value) + (k - (group.length - 1) / 2) * gap;
+      const n = list.items.indexOf(x) + 1, name = label(x), short = name.length > 20 ? name.slice(0, 19) + '…' : name;
+      // El nombre va hacia donde hay más sitio sin salirse de su cuadrante
+      const toLeft = [4, 5, 8, 9, 10].includes(x.effort);
+      s += `<g class="dot" data-id="${x.id}" tabindex="0" role="button" transform="translate(${cx} ${cy})" aria-label="${n}. ${esc(name)}: valor ${x.value}, esfuerzo ${x.effort}, ${QUADS[quad(x)].name}. Muévela con las flechas.">
+        <title>${esc(name)}</title>
+        <circle r="22" fill="#fff" fill-opacity="0"/>
+        <circle class="face" r="13" fill="#4f46e5" stroke="#fff" stroke-width="2"/>
+        <text text-anchor="middle" dy="4" font-size="11" font-weight="700" fill="#fff">${n}</text>
+        ${showNames ? `<text x="${toLeft ? -18 : 18}" dy="4" text-anchor="${toLeft ? 'end' : 'start'}" font-size="11.5" fill="#1f2330" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(short)}</text>` : ''}
+      </g>`;
+    });
+  }
+  return s;
+}
+
+function renderBoard() {
+  const list = L();
+  $('showNames').checked = S.showNames;
+  $('board').innerHTML = boardSVG(list, S.showNames);
+  const loose = list.items.filter(x => !placed(x));
+  $('tray').innerHTML = loose.length ? `<div class="tray"><p><b>Sin colocar:</b> arrástralas a la matriz o escribe su valor y esfuerzo en la tabla.</p><div class="chips">${loose.map(x =>
+    `<span class="chip" data-chip="${x.id}" title="${esc(label(x))}"><span class="num">${numOf(x)}</span><span>${esc(label(x))}</span></span>`).join('')}</div></div>` : '';
+}
+
+function renderQuads() {
+  const g = grouped(L());
+  $('quads').innerHTML = ORDER.map(k => `<div class="quad" style="background:${QUADS[k].bg}33;border-color:${QUADS[k].line}">
+    <h3 style="color:${QUADS[k].ink}">${QUADS[k].name} <small>· ${QUADS[k].hint}</small></h3>
+    ${g[k].length ? `<ol>${g[k].map(x => `<li><span class="num">${numOf(x)}</span><span>${esc(label(x))} <small>V${x.value} · E${x.effort}</small></span></li>`).join('')}</ol>` : '<p class="none">Ninguna</p>'}
+  </div>`).join('');
+}
+
+const qTag = x => { const k = quad(x); return k ? `<span class="tag" style="background:${QUADS[k].bg};color:${QUADS[k].ink}">${QUADS[k].name}</span>` : '<span class="tag" style="color:#6b7280">Sin colocar</span>'; };
+
+function renderTable() {
+  const list = L();
+  if (!list.items.length) {
+    $('table').innerHTML = `<p class="empty">Todavía no hay iniciativas. Añade la primera aquí debajo, <button data-action="from-rice">tráelas del Priorizador RICE</button> o <button data-action="example">carga el ejemplo</button> para ver cómo funciona.</p>`;
+    return;
+  }
+  $('table').innerHTML = `<table>
+    <thead><tr><th class="c-n">#</th><th>Iniciativa</th><th class="c-num">Valor<small>de 1 a 10</small></th><th class="c-num">Esfuerzo<small>de 1 a 10</small></th><th class="c-q">Cuadrante</th><th class="c-x"><span aria-hidden="true"></span></th></tr></thead>
+    <tbody>${list.items.map((x, i) => {
+      const of = esc(label(x));
+      return `<tr data-id="${x.id}">
+        <td class="c-n"><span class="num">${i + 1}</span></td>
+        <td class="c-name" data-label="Iniciativa ${i + 1}"><input data-field="name" value="${esc(x.name)}" maxlength="200" aria-label="Nombre de la iniciativa ${i + 1}"></td>
+        <td class="c-num" data-label="Valor (1 a 10)"><input data-field="value" type="number" min="1" max="10" step="1" inputmode="numeric" value="${x.value ?? ''}" aria-label="Valor de ${of}"></td>
+        <td class="c-num" data-label="Esfuerzo (1 a 10)"><input data-field="effort" type="number" min="1" max="10" step="1" inputmode="numeric" value="${x.effort ?? ''}" aria-label="Esfuerzo de ${of}"></td>
+        <td class="c-q" data-q>${qTag(x)}</td>
+        <td class="c-x"><button class="x" data-action="del" data-id="${x.id}" title="Eliminar" aria-label="Eliminar ${of}">×</button></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+function render() { renderSide(); renderBoard(); renderQuads(); renderTable(); }
+
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3500);
+}
+
+/* ============ Mover iniciativas ============ */
+function setCell(x, cell) {
+  x.value = cell.value; x.effort = cell.effort;
+  save(); renderBoard(); renderQuads();
+  const row = document.querySelector(`tr[data-id="${x.id}"]`);
+  if (row) {
+    row.querySelector('[data-field=value]').value = x.value;
+    row.querySelector('[data-field=effort]').value = x.effort;
+    row.querySelector('[data-field=value]').removeAttribute('aria-invalid');
+    row.querySelector('[data-field=effort]').removeAttribute('aria-invalid');
+    row.querySelector('[data-q]').innerHTML = qTag(x);
+  }
+}
+
+// Durante el arrastre solo se mueve el elemento; los datos se guardan al soltar
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  const dot = e.target.closest('.dot'), chip = e.target.closest('[data-chip]');
+  if (!dot && !chip) return;
+  e.preventDefault();
+  const id = dot ? dot.dataset.id : chip.dataset.chip;
+  drag = {id, el: dot, chip, x0: e.clientX, y0: e.clientY, moved: false, cell: null};
+  if (dot) { dot.classList.add('dragging'); dot.focus({preventScroll: true}); }
+});
+document.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 4) return;
+  drag.moved = true;
+  if (drag.el) {
+    drag.cell = pointToCell(e.clientX, e.clientY, false);
+    drag.el.setAttribute('transform', `translate(${xOf(drag.cell.effort)} ${yOf(drag.cell.value)})`);
+  } else {
+    if (!drag.ghost) {
+      drag.ghost = drag.chip.cloneNode(true);
+      drag.ghost.classList.add('ghost');
+      document.body.appendChild(drag.ghost);
+    }
+    drag.ghost.style.left = e.clientX + 'px';
+    drag.ghost.style.top = e.clientY + 'px';
+    drag.cell = pointToCell(e.clientX, e.clientY, true);
+  }
+});
+function endDrag(e, cancelled) {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.ghost) d.ghost.remove();
+  if (d.el) d.el.classList.remove('dragging');
+  const x = L().items.find(i => i.id === d.id);
+  if (!x) return;
+  if (!cancelled && d.moved && d.cell) {
+    setCell(x, d.cell);
+    track('drag');
+    const dot = document.querySelector(`.dot[data-id="${x.id}"]`);
+    if (dot) dot.focus({preventScroll: true});
+  } else if (!d.moved && d.chip) {
+    document.querySelector(`tr[data-id="${x.id}"] [data-field=value]`)?.focus();
+  } else if (d.moved) {
+    renderBoard(); // arrastre cancelado o soltado fuera: vuelve a su sitio
+  }
+}
+document.addEventListener('pointerup', e => endDrag(e, false));
+document.addEventListener('pointercancel', e => endDrag(e, true));
+
+// Con el teclado: flechas arriba / abajo para el valor e izquierda / derecha para el esfuerzo
+$('board').addEventListener('keydown', e => {
+  const dot = e.target.closest('.dot');
+  const moves = {ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowRight: [0, 1], ArrowLeft: [0, -1]};
+  if (!dot || !moves[e.key]) return;
+  e.preventDefault();
+  const x = L().items.find(i => i.id === dot.dataset.id), [dv, de] = moves[e.key];
+  setCell(x, {value: clamp(x.value + dv), effort: clamp(x.effort + de)});
+  document.querySelector(`.dot[data-id="${x.id}"]`).focus();
+});
+
+/* ============ Exportar ============ */
+function download(name, data, type) {
+  const a = document.createElement('a');
+  a.href = typeof data === 'string' ? URL.createObjectURL(new Blob([data], {type})) : URL.createObjectURL(data);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'matriz-valor-esfuerzo';
+
+// CSV para Excel en español: separador ";"
+function toCSV(list) {
+  const text = v => {
+    let s = String(v);
+    if (/^\s*[=+\-@]/.test(s)) s = "'" + s; // evita que Excel lo interprete como una fórmula
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const g = grouped(list);
+  const line = x => [text(label(x)), x.value ?? '', x.effort ?? '', text(quad(x) ? QUADS[quad(x)].name : 'Sin colocar')].join(';');
+  return '﻿' + [
+    ['Iniciativa', 'Valor (1-10)', 'Esfuerzo (1-10)', 'Cuadrante'].map(text).join(';'),
+    ...ORDER.flatMap(k => g[k].map(line)),
+    ...list.items.filter(x => !placed(x)).map(line)
+  ].join('\r\n');
+}
+
+function toText(list) {
+  const g = grouped(list), out = [`Matriz valor / esfuerzo: ${list.name}`];
+  for (const k of ORDER) {
+    if (!g[k].length) continue;
+    out.push('', `${QUADS[k].name} (${QUADS[k].hint.toLowerCase()})`, ...g[k].map(x => `- ${label(x)} (valor ${x.value}, esfuerzo ${x.effort})`));
+  }
+  const loose = list.items.filter(x => !placed(x));
+  if (loose.length) out.push('', 'Sin colocar', ...loose.map(x => `- ${label(x)}`));
+  return out.join('\n');
+}
+
+async function copySummary() {
+  if (!L().items.some(placed)) return toast('Coloca al menos una iniciativa en la matriz');
+  try { await navigator.clipboard.writeText(toText(L())); toast('Resumen copiado'); }
+  catch (e) { toast('El navegador no ha permitido copiar. Usa la exportación a Excel.'); }
+}
+
+// Imagen PNG: la matriz y, a la derecha, la lista de cada cuadrante
+async function exportPNG() {
+  const list = L();
+  if (!list.items.some(placed)) return toast('Coloca al menos una iniciativa en la matriz');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">${boardSVG(list, S.showNames)}</svg>`;
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  try { await img.decode(); } catch (e) { return toast('No se ha podido crear la imagen en este navegador'); }
+  const scale = 2, W = 1040, H = 672, c = document.createElement('canvas');
+  c.width = W * scale; c.height = H * scale;
+  const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const font = (size, weight) => `${weight} ${size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  const fit = (s, max) => { if (ctx.measureText(s).width <= max) return s; while (s.length > 1 && ctx.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; };
+  ctx.fillStyle = '#1f2330'; ctx.font = font(20, 700);
+  ctx.fillText(fit(list.name, W - 40), 20, 36);
+  ctx.drawImage(img, 0, 56, 640, 600);
+  const g = grouped(list);
+  let y = 92;
+  for (const k of ORDER) {
+    if (y > H - 30) break;
+    ctx.fillStyle = QUADS[k].ink; ctx.font = font(15, 700);
+    ctx.fillText(QUADS[k].name, 664, y); y += 22;
+    ctx.font = font(13, 400); ctx.fillStyle = '#1f2330';
+    if (!g[k].length) { ctx.fillStyle = '#6b7280'; ctx.fillText('Ninguna', 664, y); y += 20; }
+    for (const x of g[k]) {
+      if (y > H - 30) { ctx.fillStyle = '#6b7280'; ctx.fillText('…', 664, y); y += 20; break; }
+      ctx.fillText(fit(`${list.items.indexOf(x) + 1}. ${label(x)}`, W - 684), 664, y); y += 20;
+    }
+    y += 12;
+  }
+  ctx.fillStyle = '#6b7280'; ctx.font = font(12, 400);
+  ctx.fillText('Hecho con PM Toolkit · paepsilon.github.io/pm-toolkit', 664, H - 16);
+  c.toBlob(b => b ? download(slug(list.name) + '.png', b) : toast('No se ha podido crear la imagen en este navegador'), 'image/png');
+}
+
+/* ============ Traer del Priorizador RICE ============ */
+function riceLists() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(RICE_KEY));
+    return Object.values(saved.lists).filter(l => l && Array.isArray(l.items) && l.items.length)
+      .map(l => ({name: String(l.name || 'Lista sin nombre').slice(0, 100), names: l.items.map(x => String(x && x.name || '').trim().slice(0, 200)).filter(Boolean)}))
+      .filter(l => l.names.length);
+  } catch (e) { return []; }
+}
+function openRice() {
+  const lists = riceLists();
+  if (!lists.length) return toast('No hay iniciativas en el Priorizador RICE de este navegador');
+  $('riceSel').innerHTML = lists.map((l, i) => `<option value="${i}">${esc(l.name)} (${l.names.length})</option>`).join('');
+  $('riceDlg').dataset.lists = JSON.stringify(lists);
+  $('riceDlg').showModal();
+}
+// Se actúa al pulsar el botón (el diálogo se cierra solo); cerrar con Esc o Cancelar no añade nada
+$('riceDlg').querySelector('form').addEventListener('submit', e => {
+  if (!e.submitter || e.submitter.value !== 'ok') return;
+  const src = JSON.parse($('riceDlg').dataset.lists)[+$('riceSel').value];
+  if (!src) return;
+  const list = L(), have = new Set(list.items.map(x => x.name.trim().toLowerCase()));
+  const fresh = src.names.filter(n => !have.has(n.toLowerCase()) && have.add(n.toLowerCase()));
+  fresh.forEach(n => list.items.push(newItem(n)));
+  save(); render();
+  track('from-rice');
+  toast(fresh.length ? `Añadidas ${fresh.length} iniciativas: colócalas en la matriz` : 'Todas esas iniciativas ya estaban en esta matriz');
+});
+
+function exampleList() {
+  const list = newList('Ejemplo · App de reservas de pádel');
+  const add = (name, value, effort) => list.items.push({id: uid(), name, value, effort});
+  add('Recordatorio antes del partido', 7, 2);
+  add('Invitar a compañeros con un enlace', 8, 4);
+  add('Pago online al reservar', 9, 8);
+  add('Recomendador de rivales por nivel', 6, 9);
+  add('Modo oscuro', 3, 2);
+  add('Chat entre jugadores', 4, 8);
+  add('Cambiar los iconos del menú', 2, 1);
+  return list;
+}
+
+// Analítica anónima (GoatCounter): solo se registra el nombre de la acción, nunca el contenido
+function track(name) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'matriz-valor-esfuerzo/' + name, title: name, event: true}); } catch (e) {}
+}
+
+/* ============ Eventos ============ */
+// No se vuelve a pintar la tabla al escribir, para no perder el foco
+document.addEventListener('input', e => {
+  const t = e.target, field = t.dataset.field, row = t.closest('tr[data-id]');
+  if (!field || !row) return;
+  const x = L().items.find(i => i.id === row.dataset.id);
+  if (field === 'name') x.name = t.value;
+  else {
+    const v = t.value === '' ? null : Number(t.value);
+    x[field] = valid(v) ? v : null;
+    t.setAttribute('aria-invalid', t.validity.badInput || (t.value !== '' && !valid(v)));
+  }
+  row.querySelector('[data-q]').innerHTML = qTag(x);
+  save(); renderBoard(); renderQuads();
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'listSel') { S.currentId = e.target.value; save(); render(); }
+  else if (e.target.id === 'showNames') { S.showNames = e.target.checked; save(); renderBoard(); }
+});
+
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('newName').value.trim();
+  if (!name) return $('newName').focus();
+  L().items.push(newItem(name));
+  $('newName').value = '';
+  save(); renderBoard(); renderQuads(); renderTable();
+  track('add');
+  $('newName').focus();
+});
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const action = b.dataset.action, list = L();
+  if (['copy', 'export-png', 'export-csv', 'export-json', 'import-json', 'example', 'list-new'].includes(action)) track(action);
+  switch (action) {
+    case 'del': {
+      const x = list.items.find(i => i.id === b.dataset.id);
+      if (!confirm(`¿Eliminar «${label(x)}»?`)) return;
+      list.items = list.items.filter(i => i !== x);
+      save(); renderBoard(); renderQuads(); renderTable(); break;
+    }
+    case 'list-new': {
+      const name = (prompt('Nombre de la nueva matriz:', 'Nueva matriz') || '').trim();
+      if (name) { addList(newList(name.slice(0, 100))); save(); render(); }
+      break;
+    }
+    case 'list-rename': {
+      const name = (prompt('Nuevo nombre:', list.name) || '').trim();
+      if (name) { list.name = name.slice(0, 100); save(); renderSide(); }
+      break;
+    }
+    case 'list-del':
+      if (!confirm(`¿Borrar la matriz «${list.name}»? Esta acción no se puede deshacer.`)) return;
+      delete S.lists[list.id];
+      if (!Object.keys(S.lists).length) addList(newList('Mi primera matriz'));
+      S.currentId = Object.keys(S.lists)[0];
+      save(); render(); break;
+    case 'example': addList(exampleList()); save(); render(); toast('Matriz de ejemplo cargada'); break;
+    case 'from-rice': openRice(); break;
+    case 'copy': copySummary(); break;
+    case 'export-png': exportPNG(); break;
+    case 'export-csv': download(slug(list.name) + '.csv', toCSV(list), 'text/csv;charset=utf-8'); break;
+    case 'export-json': download(slug(list.name) + '.json', JSON.stringify({tool: 'matriz-valor-esfuerzo', ...list}, null, 2), 'application/json'); break;
+    case 'import-json': $('fileIn').click(); break;
+  }
+});
+
+$('fileIn').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.tool !== 'matriz-valor-esfuerzo') throw new Error('Otra herramienta');
+    const list = cleanList(data);
+    addList(list); save(); render();
+    toast(`Importada «${list.name}»`);
+  } catch (err) { toast('El archivo no es una copia válida de la Matriz Valor / Esfuerzo'); }
+});
+
+load();
+render();
+</script>
+<script data-goatcounter="https://pm-toolkit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
