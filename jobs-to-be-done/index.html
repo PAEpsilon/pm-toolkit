@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs to be Done · PM Toolkit</title>
+<meta name="description" content="Escribe jobs to be done bien formulados, gratis y en español: job stories y job statements con una lista de comprobación que te avisa de los errores típicos.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paepsilon.github.io/pm-toolkit/jobs-to-be-done/">
+<meta property="og:title" content="Jobs to be Done · PM Toolkit">
+<meta property="og:description" content="Escribe jobs to be done sin mencionar la solución. Gratis, en español y sin registro.">
+<meta property="og:image" content="https://paepsilon.github.io/pm-toolkit/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#f5f6fa; --panel:#fff; --ink:#1f2330; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#4f46e5; --accent-soft:#eef2ff; --red:#dc2626;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px}
+button:hover{border-color:#c7cad3}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:40px;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:2px solid #a5b4fc;border-color:var(--accent)}
+
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{background:#141827;color:#d6d9e3;padding:20px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.back{color:#a3a9bd;font-size:12px;text-decoration:none;margin-bottom:-8px}
+.back:hover{color:#fff}
+.brand{font-size:20px;color:#fff;letter-spacing:.3px}
+.brand b{color:#a5b4fc}
+.brand small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#a3a9bd;margin-top:2px}
+.proj label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a3a9bd}
+.proj select{margin:6px 0;background:#1f2437;color:#fff;border-color:#2c3350}
+.proj .row{display:flex;gap:6px}
+.proj button,.foot button{background:#1f2437;border-color:#2c3350;color:#d6d9e3;font-size:12px;padding:5px 8px}
+.proj button:hover,.foot button:hover{border-color:#4b5578}
+.formula{background:#1f2437;border:1px solid #2c3350;border-radius:10px;padding:12px;line-height:1.55;font-size:13px}
+.formula b{color:#fff}
+.formula i{color:#a5b4fc;font-style:normal}
+.formula p{margin:0}
+.formula p+p{margin-top:10px;padding-top:10px;border-top:1px solid #2c3350}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+
+main{padding:28px 36px 60px;max-width:1200px;width:100%}
+h1{margin:4px 0 6px;font-size:26px}
+h2{margin:0;font-size:17px}
+h3{margin:0 0 10px;font-size:14px}
+h3 small{font-weight:400;color:var(--muted)}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.help{color:var(--muted);margin:0 0 20px;max-width:760px;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.cardh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.empty{color:var(--muted);margin:0;line-height:1.5}
+.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.who label{font-weight:600;white-space:nowrap}
+.who input{flex:1;min-width:220px}
+
+.jobh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.jobh select{width:auto}
+.jobh .x{margin-left:auto}
+.num{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fmt{border:1px solid var(--line);border-radius:10px;padding:14px}
+.f{display:block;margin-bottom:10px}
+.f:last-child{margin-bottom:0}
+.f span{display:block;font-weight:600;margin-bottom:4px}
+.f span small{font-weight:400;color:var(--muted)}
+.out{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sentence{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.sentence.blank{background:#f9fafb;color:var(--muted);font-size:13px}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:8px;line-height:1.45;font-size:13px}
+.checks li::before{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;margin-top:1px}
+.checks .ok{color:#166534}
+.checks .ok::before{content:"✓";background:#dcfce7}
+.checks .warn{color:#92400e}
+.checks .warn::before{content:"!";background:#fef3c7}
+.x{border:0;background:transparent;color:#6b7280;font-size:18px;line-height:1;padding:4px 8px}
+.x:hover{color:var(--red)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}
+
+.summary ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;line-height:1.5}
+.summary .t{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
+.summary p{margin:0}
+.summary .st{color:var(--muted)}
+
+.guide summary{cursor:pointer;font-weight:600;font-size:15px}
+.guide dl{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;line-height:1.5;margin:16px 0}
+.guide dt{font-weight:600}
+.guide dd{margin:0;color:#4b5563}
+.guide p{line-height:1.6;margin:8px 0}
+
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#141827;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+#toast.show{opacity:1}
+
+@media (max-width:1100px){.cols,.out{grid-template-columns:1fr}.out .story{order:0}}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto}
+  main{padding:20px 16px 40px}
+  .guide dl{grid-template-columns:1fr;gap:4px}
+  .guide dd{margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side"></aside>
+  <main>
+    <header>
+      <span class="kicker">Discovery</span>
+      <h1>Jobs to be Done</h1>
+      <p class="help">Describe qué intenta conseguir la persona, sin hablar todavía de tu producto. Escribe cada job como job story, como job statement o de las dos formas: la lista de comprobación te avisa de los errores típicos mientras escribes. Todo se guarda en este navegador.</p>
+    </header>
+
+    <section class="card who">
+      <label for="segment">¿Quién hace el job?</label>
+      <input id="segment" maxlength="200" placeholder="Por ejemplo: personas que juegan al pádel con amigos varias veces al mes">
+    </section>
+
+    <div id="jobs"></div>
+
+    <section class="card addrow">
+      <button class="primary" data-action="add">+ Añadir job</button>
+      <button data-action="example">Cargar ejemplo</button>
+    </section>
+
+    <section class="card summary">
+      <div class="cardh">
+        <h2>Resumen</h2>
+        <button data-action="copy">Copiar en Markdown</button>
+      </div>
+      <div id="summary"></div>
+    </section>
+
+    <details class="card guide">
+      <summary>Cómo escribir un buen job</summary>
+      <dl>
+        <dt>La idea</dt>
+        <dd>La gente no quiere un taladro, quiere un agujero en la pared. Un job describe el progreso que alguien quiere hacer en una situación concreta, y sigue siendo válido aunque cambie la tecnología.</dd>
+        <dt>Job story</dt>
+        <dd><b>Cuando</b> [situación], <b>quiero</b> [motivación], <b>para</b> [resultado esperado]. Parte de la situación, no de la persona: el mismo usuario tiene jobs distintos en momentos distintos.</dd>
+        <dt>Job statement</dt>
+        <dd><b>Verbo</b> en infinitivo + <b>objeto</b> + <b>contexto</b>. Por ejemplo: «Encontrar pista libre para jugar cuando el grupo ya ha quedado». Es más corto y sirve para ordenar y comparar jobs.</dd>
+        <dt>Sin solución</dt>
+        <dd>Si aparece «app», «botón» o «pantalla», estás describiendo cómo, no qué. Pregúntate cómo lo haría la persona hace 20 años.</dd>
+        <dt>Sin adjetivos</dt>
+        <dd>«Rápido», «fácil» o «barato» son criterios con los que la persona juzga si el job ha ido bien. Apúntalos aparte: son los resultados deseados.</dd>
+        <dt>Funcional, emocional y social</dt>
+        <dd>Funcional es la tarea en sí. Emocional, cómo quiere sentirse. Social, cómo quiere que la vean los demás. Los tres pesan al decidir.</dd>
+      </dl>
+      <p><b>La lista de comprobación es una ayuda, no un examen.</b> Busca palabras concretas, así que puede avisarte de algo que en tu caso está bien. Lo que mejor valida un job es escucharlo en entrevistas con personas reales.</p>
+      <p>La teoría de Jobs to be Done la popularizó Clayton Christensen. El job statement viene del trabajo de Tony Ulwick (Outcome-Driven Innovation) y la job story, de Intercom y Alan Klement. Esta herramienta es independiente y no está afiliada a ninguno de ellos.</p>
+    </details>
+  </main>
+</div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ Estado y almacenamiento ============ */
+const KEY = 'jobs-to-be-done-v1';
+const TYPES = [['funcional', 'Funcional'], ['emocional', 'Emocional'], ['social', 'Social']];
+const FIELDS = ['when', 'want', 'so', 'verb', 'object', 'context'];
+let S;
+
+const $ = id => document.getElementById(id);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = () => S.projects[S.currentId];
+
+const newJob = (type = 'funcional') => ({id: uid(), type, when: '', want: '', so: '', verb: '', object: '', context: ''});
+const newProject = name => ({id: uid(), name, segment: '', jobs: [newJob()]});
+
+// Reconstruye un proyecto guardado o importado: solo acepta campos conocidos y crea ids nuevos
+function cleanProject(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.jobs)) throw new Error('Formato no válido');
+  const p = newProject(String(data.name || 'Proyecto importado').slice(0, 100));
+  p.segment = String(data.segment ?? '').slice(0, 200);
+  p.jobs = data.jobs.filter(j => j && typeof j === 'object').map(j => {
+    const job = newJob(TYPES.some(t => t[0] === j.type) ? j.type : 'funcional');
+    for (const f of FIELDS) job[f] = String(j[f] ?? '').slice(0, 300);
+    return job;
+  });
+  return p;
+}
+
+function load() {
+  S = {projects: {}, currentId: null};
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    for (const [id, data] of Object.entries(saved.projects)) {
+      const p = cleanProject(data);
+      S.projects[p.id] = p;
+      if (id === saved.currentId) S.currentId = p.id;
+    }
+  } catch (e) { /* primera visita o datos dañados: se empieza con un proyecto vacío */ }
+  if (!Object.keys(S.projects).length) addProject(newProject('Mi primer proyecto'));
+  if (!S.projects[S.currentId]) S.currentId = Object.keys(S.projects)[0];
+}
+function addProject(p) { S.projects[p.id] = p; S.currentId = p.id; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('No se ha podido guardar en este navegador. Descarga una copia para no perder los cambios.'); }
+}
+
+/* ============ Frases y comprobaciones ============ */
+// Quita lo que la plantilla ya pone: «cuando», «quiero», «para» al principio y el punto final
+const part = (s, lead) => String(s).trim().replace(lead, '').replace(/[\s.,;:]+$/, '').trim();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const storyParts = j => ({when: part(j.when, /^cuando\s+/i), want: part(j.want, /^quiero\s+/i), so: part(j.so, /^para\s+/i)});
+const hasStory = j => ['when', 'want', 'so'].some(f => j[f].trim());
+const hasStatement = j => ['verb', 'object', 'context'].some(f => j[f].trim());
+
+function storyText(j) {
+  const s = storyParts(j);
+  if (!s.when || !s.want || !s.so) return null;
+  return `Cuando ${s.when}, quiero ${s.want}, para ${s.so}.`;
+}
+function statementText(j) {
+  const v = part(j.verb, /^$/), o = part(j.object, /^$/), c = part(j.context, /^$/);
+  if (!v || !o) return null;
+  return cap([v, o, c].filter(Boolean).join(' ')) + '.';
+}
+
+const L = '\\p{L}';
+const words = list => new RegExp(`(^|[^${L}])(${list.join('|')})(?=$|[^${L}])`, 'iu');
+const SOLUTION = words(['app', 'apps', 'aplicación', 'aplicacion', 'web', 'página web', 'plataforma', 'botón', 'boton', 'pantalla', 'herramienta', 'software', 'funcionalidad', 'función', 'menú', 'notificación', 'notificaciones', 'clic', 'click', 'descargar', 'instalar', 'login', 'chatbot', 'algoritmo', 'dashboard', 'formulario', 'nuestro producto', 'el producto']);
+const QUALITY = words(['rápido', 'rápida', 'rapido', 'rapida', 'rápidamente', 'fácil', 'facil', 'fácilmente', 'sencillo', 'sencilla', 'cómodo', 'cómoda', 'barato', 'barata', 'mejor', 'eficiente', 'eficientemente']);
+const VAGUE = ['gestionar', 'mejorar', 'optimizar', 'facilitar', 'hacer', 'tener', 'usar', 'utilizar', 'manejar', 'administrar'];
+const found = (re, text) => { const m = text.match(re); return m ? m[2].toLowerCase() : null; };
+const wordCount = s => s.trim() ? s.trim().split(/\s+/).length : 0;
+
+function storyChecks(j) {
+  const c = [], s = storyParts(j);
+  if (!hasStory(j)) return c;
+  const missing = [['when', 'la situación (cuando…)'], ['want', 'la motivación (quiero…)'], ['so', 'el resultado esperado (para…)']].filter(([f]) => !s[f]).map(([, t]) => t);
+  if (missing.length) c.push(['warn', `Falta ${missing.join(', ')}.`]);
+  const sol = found(SOLUTION, [s.when, s.want, s.so].join(' · '));
+  if (sol) c.push(['warn', `Menciona una solución («${sol}»). Describe qué quiere conseguir la persona, no cómo lo hará con tu producto.`]);
+  if (/^(como|soy)\s/i.test(s.when) || /(^|\s)soy\s/i.test(s.when)) c.push(['warn', 'La situación describe a la persona. En una job story va el momento o el contexto: «cuando quedo con amigos…», no «como jugador…».']);
+  if (s.so && s.want && s.so.toLowerCase() === s.want.toLowerCase()) c.push(['warn', 'La motivación y el resultado dicen lo mismo. El «para» explica por qué le importa.']);
+  if (wordCount([s.when, s.want, s.so].join(' ')) > 45) c.push(['warn', 'Es muy larga. Si cuenta varias cosas, quizá sean varios jobs.']);
+  if (!c.length) c.push(['ok', 'Situación, motivación y resultado, sin hablar de la solución.']);
+  return c;
+}
+
+function statementChecks(j) {
+  const c = [];
+  if (!hasStatement(j)) return c;
+  const verb = j.verb.trim().split(/\s+/)[0] || '', all = [j.verb, j.object, j.context].join(' ');
+  if (!verb) c.push(['warn', 'Falta el verbo. Empieza por un verbo en infinitivo: encontrar, elegir, conseguir…']);
+  else if (!/^\p{L}+(ar|er|ir|ír)(se|me|te|lo|la|los|las)?$/iu.test(verb)) c.push(['warn', `«${verb}» no parece un infinitivo. Empieza por un verbo terminado en -ar, -er o -ir.`]);
+  else if (VAGUE.includes(verb.toLowerCase())) c.push(['warn', `«${verb}» es un verbo poco concreto. ¿Qué hace exactamente la persona? Por ejemplo: «gestionar los gastos» puede ser «repartir los gastos».`]);
+  if (!j.object.trim()) c.push(['warn', 'Falta el objeto: sobre qué actúa el verbo.']);
+  const sol = found(SOLUTION, all);
+  if (sol) c.push(['warn', `Menciona una solución («${sol}»). El job tiene que seguir siendo válido aunque tu producto no existiera.`]);
+  const q = found(QUALITY, all);
+  if (q) c.push(['warn', `«${q}» es un criterio de éxito, no parte del job. Apúntalo aparte como resultado deseado.`]);
+  if (wordCount(all) > 15) c.push(['warn', 'Es largo para un job statement. Intenta que quepa en una línea.']);
+  if (!c.length) c.push(['ok', 'Verbo en infinitivo, objeto y contexto, sin solución ni adjetivos.']);
+  return c;
+}
+
+const typeName = t => TYPES.find(x => x[0] === t)[1];
+const nWarn = j => [...storyChecks(j), ...statementChecks(j)].filter(c => c[0] === 'warn').length;
+
+/* ============ Pantalla ============ */
+function renderSide() {
+  $('side').innerHTML = `
+    <a class="back" href="../">← PM Toolkit</a>
+    <div class="brand">Jobs to be <b>Done</b><small>Qué quiere conseguir</small></div>
+    <div class="proj">
+      <label for="projSel">Proyecto</label>
+      <select id="projSel">${Object.values(S.projects).map(p => `<option value="${p.id}" ${p.id === S.currentId ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      <div class="row"><button data-action="proj-new">+ Nuevo</button><button data-action="proj-rename">Renombrar</button><button data-action="proj-del">Borrar</button></div>
+    </div>
+    <div class="formula">
+      <p><b>Job story</b><br><i>Cuando</i> [situación], <i>quiero</i> [motivación], <i>para</i> [resultado].</p>
+      <p><b>Job statement</b><br>[<i>verbo</i>] + [<i>objeto</i>] + [<i>contexto</i>]</p>
+    </div>
+    <div class="foot">
+      <button data-action="copy">Copiar en Markdown</button>
+      <button data-action="export-csv">Exportar a Excel (.csv)</button>
+      <button data-action="export-json">Guardar copia (.json)</button>
+      <button data-action="import-json">Importar copia (.json)</button>
+      <button data-action="example">Cargar ejemplo</button>
+    </div>`;
+}
+
+const field = (j, f, label, hint, ph, multi) => `<label class="f"><span>${label} <small>${hint}</small></span>${multi
+  ? `<textarea data-field="${f}" rows="2" maxlength="300" placeholder="${ph}">${esc(j[f])}</textarea>`
+  : `<input data-field="${f}" maxlength="300" placeholder="${ph}" value="${esc(j[f])}">`}</label>`;
+
+function jobOut(j) {
+  const st = storyText(j), sm = statementText(j);
+  const list = cs => cs.length ? `<ul class="checks">${cs.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>` : '';
+  return `<div class="story">
+      ${st ? `<div class="sentence">${esc(st)}</div>` : `<div class="sentence blank">Completa los tres campos para ver la job story.</div>`}
+      ${list(storyChecks(j))}
+    </div>
+    <div>
+      ${sm ? `<div class="sentence">${esc(sm)}</div>` : `<div class="sentence blank">Escribe al menos el verbo y el objeto para ver el job statement.</div>`}
+      ${list(statementChecks(j))}
+    </div>`;
+}
+
+function renderJobs() {
+  const p = P();
+  $('segment').value = p.segment;
+  if (!p.jobs.length) { $('jobs').innerHTML = '<section class="card"><p class="empty">Todavía no hay jobs. Añade el primero o carga el ejemplo para ver cómo funciona.</p></section>'; return; }
+  $('jobs').innerHTML = p.jobs.map((j, i) => `<section class="card job" data-id="${j.id}" aria-label="Job ${i + 1}">
+    <div class="jobh">
+      <span class="num">${i + 1}</span>
+      <select data-field="type" aria-label="Tipo del job ${i + 1}">${TYPES.map(([v, t]) => `<option value="${v}" ${v === j.type ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <button class="x" data-action="del" data-id="${j.id}" title="Eliminar" aria-label="Eliminar el job ${i + 1}">×</button>
+    </div>
+    <div class="cols">
+      <div class="fmt">
+        <h3>Job story <small>· la situación completa</small></h3>
+        ${field(j, 'when', 'Cuando…', 'la situación', 'Ej.: quedo con amigos para jugar y nadie ha reservado pista', true)}
+        ${field(j, 'want', 'quiero…', 'la motivación', 'Ej.: encontrar una pista libre a una hora que nos venga bien', true)}
+        ${field(j, 'so', 'para…', 'el resultado esperado', 'Ej.: no perder la tarde organizándolo', true)}
+      </div>
+      <div class="fmt">
+        <h3>Job statement <small>· en una línea</small></h3>
+        ${field(j, 'verb', 'Verbo', 'en infinitivo', 'Ej.: encontrar', false)}
+        ${field(j, 'object', 'Objeto', 'sobre qué actúa', 'Ej.: pista libre para jugar', false)}
+        ${field(j, 'context', 'Contexto', 'cuándo o dónde (opcional)', 'Ej.: cuando el grupo ya ha quedado', false)}
+      </div>
+    </div>
+    <div class="out" data-out>${jobOut(j)}</div>
+  </section>`).join('');
+}
+
+function renderSummary() {
+  const p = P(), done = p.jobs.filter(j => storyText(j) || statementText(j));
+  $('summary').innerHTML = done.length
+    ? `<ol>${done.map(j => `<li><span class="t">${typeName(j.type)}</span>
+        ${storyText(j) ? `<p>${esc(storyText(j))}</p>` : ''}
+        ${statementText(j) ? `<p class="st">${esc(statementText(j))}</p>` : ''}</li>`).join('')}</ol>`
+    : '<p class="empty">Aquí aparecerán tus jobs cuando completes al menos uno.</p>';
+}
+
+function render() { renderSide(); renderJobs(); renderSummary(); }
+
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3500);
+}
+
+/* ============ Exportar ============ */
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jobs-to-be-done';
+
+function toMarkdown(p) {
+  const out = [`# Jobs to be Done: ${p.name}`];
+  if (p.segment.trim()) out.push('', `**Quién hace el job:** ${p.segment.trim()}`);
+  p.jobs.filter(j => storyText(j) || statementText(j)).forEach((j, i) => {
+    out.push('', `## ${i + 1}. Job ${typeName(j.type).toLowerCase()}`, '');
+    if (storyText(j)) out.push(`- **Job story:** ${storyText(j)}`);
+    if (statementText(j)) out.push(`- **Job statement:** ${statementText(j)}`);
+  });
+  return out.join('\n');
+}
+
+// CSV para Excel en español: separador ";"
+function toCSV(p) {
+  const text = v => {
+    let s = String(v ?? '');
+    if (/^\s*[=+\-@]/.test(s)) s = "'" + s; // evita que Excel lo interprete como una fórmula
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  return '﻿' + [
+    ['Nº', 'Tipo', 'Cuando', 'Quiero', 'Para', 'Job story', 'Verbo', 'Objeto', 'Contexto', 'Job statement', 'Avisos'].map(text).join(';'),
+    ...p.jobs.map((j, i) => [i + 1, text(typeName(j.type)), text(j.when.trim()), text(j.want.trim()), text(j.so.trim()), text(storyText(j) || ''), text(j.verb.trim()), text(j.object.trim()), text(j.context.trim()), text(statementText(j) || ''), nWarn(j)].join(';'))
+  ].join('\r\n');
+}
+
+async function copyMarkdown() {
+  if (!P().jobs.some(j => storyText(j) || statementText(j))) return toast('Completa al menos un job para copiarlo');
+  try { await navigator.clipboard.writeText(toMarkdown(P())); toast('Copiado en Markdown'); }
+  catch (e) { toast('El navegador no ha permitido copiar. Usa la exportación a Excel.'); }
+}
+
+function exampleProject() {
+  const p = newProject('Ejemplo · Jugadores de pádel');
+  p.segment = 'Personas que juegan al pádel con amigos varias veces al mes';
+  p.jobs = [
+    {...newJob('funcional'), when: 'quedo con amigos para jugar y nadie ha reservado pista', want: 'encontrar una pista libre a una hora que nos venga bien a todos', so: 'no perder la tarde organizándolo', verb: 'Encontrar', object: 'pista libre para jugar', context: 'cuando el grupo ya ha quedado'},
+    {...newJob('social'), when: 'juego con gente que no conozco', want: 'que el partido esté igualado', so: 'disfrutarlo y que quieran volver a jugar conmigo', verb: 'Jugar', object: 'partidos igualados', context: 'con personas nuevas'},
+    // Este está mal escrito a propósito, para que se vean los avisos
+    {...newJob('funcional'), when: 'como jugador habitual', want: 'usar la app para pagar la pista', so: 'pagar rápido', verb: 'Gestionar', object: 'los pagos de la pista de forma rápida en la app', context: ''}
+  ];
+  return p;
+}
+
+// Analítica anónima (GoatCounter): solo se registra el nombre de la acción, nunca el contenido
+function track(name) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'jobs-to-be-done/' + name, title: name, event: true}); } catch (e) {}
+}
+
+/* ============ Eventos ============ */
+// Al escribir solo se repintan las frases y los avisos, para no perder el foco
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'segment') { P().segment = t.value; save(); return; }
+  const f = t.dataset.field, card = t.closest('.job');
+  if (!f || !card) return;
+  const j = P().jobs.find(x => x.id === card.dataset.id);
+  j[f] = t.value;
+  card.querySelector('[data-out]').innerHTML = jobOut(j);
+  save(); renderSummary();
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'projSel') { S.currentId = e.target.value; save(); render(); }
+});
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const action = b.dataset.action, p = P();
+  if (['add', 'copy', 'export-csv', 'export-json', 'import-json', 'example', 'proj-new'].includes(action)) track(action);
+  switch (action) {
+    case 'add': {
+      const j = newJob(); p.jobs.push(j); save(); renderJobs(); renderSummary();
+      document.querySelector(`.job[data-id="${j.id}"] [data-field=when]`).focus();
+      break;
+    }
+    case 'del': {
+      const j = p.jobs.find(x => x.id === b.dataset.id);
+      if ((hasStory(j) || hasStatement(j)) && !confirm('¿Eliminar este job?')) return;
+      p.jobs = p.jobs.filter(x => x !== j);
+      save(); renderJobs(); renderSummary(); break;
+    }
+    case 'proj-new': {
+      const name = (prompt('Nombre del nuevo proyecto:', 'Nuevo proyecto') || '').trim();
+      if (name) { addProject(newProject(name.slice(0, 100))); save(); render(); }
+      break;
+    }
+    case 'proj-rename': {
+      const name = (prompt('Nuevo nombre:', p.name) || '').trim();
+      if (name) { p.name = name.slice(0, 100); save(); renderSide(); }
+      break;
+    }
+    case 'proj-del':
+      if (!confirm(`¿Borrar el proyecto «${p.name}»? Esta acción no se puede deshacer.`)) return;
+      delete S.projects[p.id];
+      if (!Object.keys(S.projects).length) addProject(newProject('Mi primer proyecto'));
+      S.currentId = Object.keys(S.projects)[0];
+      save(); render(); break;
+    case 'example': addProject(exampleProject()); save(); render(); toast('Ejemplo cargado: el job 3 está mal escrito a propósito'); break;
+    case 'copy': copyMarkdown(); break;
+    case 'export-csv': download(slug(p.name) + '.csv', toCSV(p), 'text/csv;charset=utf-8'); break;
+    case 'export-json': download(slug(p.name) + '.json', JSON.stringify({tool: 'jobs-to-be-done', ...p}, null, 2), 'application/json'); break;
+    case 'import-json': $('fileIn').click(); break;
+  }
+});
+
+$('fileIn').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.tool !== 'jobs-to-be-done') throw new Error('Otra herramienta');
+    const p = cleanProject(data);
+    addProject(p); save(); render();
+    toast(`Importado «${p.name}»`);
+  } catch (err) { toast('El archivo no es una copia válida de Jobs to be Done'); }
+});
+
+load();
+render();
+</script>
+<script data-goatcounter="https://pm-toolkit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
