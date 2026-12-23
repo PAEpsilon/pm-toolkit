@@ -12,45 +12,43 @@
 <meta property="og:description" content="Encuentra tus quick wins en un minuto. Gratis, en español y sin registro.">
 <meta property="og:image" content="https://paepsilon.github.io/pm-toolkit/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/marca.css">
 <style>
-:root{
-  --bg:#f5f6fa; --panel:#fff; --ink:#1f2330; --muted:#6b7280; --line:#e5e7eb;
-  --accent:#4f46e5; --accent-soft:#eef2ff; --red:#dc2626;
-}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px}
-button:hover{border-color:#c7cad3}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:3px;padding:6px 12px}
+button:hover{border-color:var(--line-strong)}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
-input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;width:100%}
-input:focus,select:focus{outline:2px solid #a5b4fc;border-color:var(--accent)}
+button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:3px;padding:7px 9px;background:#fff;width:100%}
+input:focus,select:focus{outline:2px solid var(--accent-line);border-color:var(--accent)}
 input[aria-invalid=true]{border-color:var(--red);background:#fef2f2}
 
 .app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
-aside{background:#141827;color:#d6d9e3;padding:20px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
-.back{color:#a3a9bd;font-size:12px;text-decoration:none;margin-bottom:-8px}
+aside{background:var(--dark);color:var(--dark-ink);padding:20px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.back{display:flex;align-items:center;gap:8px;color:var(--dark-ink);font-size:13px;font-weight:600;text-decoration:none;padding-bottom:14px;border-bottom:1px solid var(--dark-line)}
 .back:hover{color:#fff}
-.brand{font-size:20px;color:#fff;letter-spacing:.3px}
-.brand b{color:#a5b4fc}
-.brand small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#a3a9bd;margin-top:2px}
-.proj label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a3a9bd}
-.proj select{margin:6px 0;background:#1f2437;color:#fff;border-color:#2c3350}
+.brand{font-size:20px;font-weight:650;line-height:1.2;color:#fff}
+.brand b{font-weight:inherit}
+.brand small{display:block;font-size:13px;font-weight:400;color:var(--dark-muted);margin-top:2px}
+.proj label{font-size:12px;color:var(--dark-muted)}
+.proj select{margin:6px 0;background:var(--dark-2);color:#fff;border-color:var(--dark-line)}
 .proj .row{display:flex;gap:6px}
-.proj button,.foot button{background:#1f2437;border-color:#2c3350;color:#d6d9e3;font-size:12px;padding:5px 8px}
-.proj button:hover,.foot button:hover{border-color:#4b5578}
+.proj button,.foot button{background:var(--dark-2);border-color:var(--dark-line);color:var(--dark-ink);font-size:12px;padding:5px 8px}
+.proj button:hover,.foot button:hover{border-color:var(--dark-line-strong)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px;line-height:1.3}
-.mini div{border-radius:8px;padding:8px}
+.mini div{border-radius:3px;padding:8px}
 .mini b{display:block;font-size:12px}
 .foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
 
 main{padding:28px 36px 60px;max-width:1240px;width:100%}
-h1{margin:4px 0 6px;font-size:26px}
+h1{margin:4px 0 6px;font-size:28px;font-weight:650;font-stretch:112%;letter-spacing:-.01em;line-height:1.15}
 h2{margin:0;font-size:17px}
 h3{margin:0 0 6px;font-size:14px}
-.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.kicker{font-size:13px;color:var(--accent);font-weight:600}
 .help{color:var(--muted);margin:0 0 20px;max-width:760px;line-height:1.5}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px;margin-bottom:16px}
 .cardh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .cardh .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cardh label{display:flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
@@ -58,20 +56,21 @@ h3{margin:0 0 6px;font-size:14px}
 .empty{color:var(--muted);margin:0;line-height:1.5}
 
 .matrix{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+#board text{font-family:var(--font)}
 #board{width:100%;max-width:760px;height:auto;display:block;user-select:none;-webkit-user-select:none}
 .dot{cursor:grab;touch-action:none;outline:none}
-.dot:focus-visible .face{stroke:#141827;stroke-width:3}
+.dot:focus-visible .face{stroke:var(--dark);stroke-width:3}
 .dot.dragging{cursor:grabbing}
-.tray{margin-top:12px;border:1px dashed #c7cad3;border-radius:10px;padding:10px 12px}
+.tray{margin-top:12px;border:1px dashed var(--line-strong);border-radius:3px;padding:10px 12px}
 .tray p{margin:0 0 8px;color:var(--muted);font-size:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px 4px 4px;cursor:grab;touch-action:none;max-width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:4px 10px 4px 4px;cursor:grab;touch-action:none;max-width:100%}
 .chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .num{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
-.ghost{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(20,24,39,.25)}
+.ghost{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(11,42,47,.25)}
 
 .quads{display:flex;flex-direction:column;gap:10px}
-.quad{border-radius:10px;padding:10px 12px;border:1px solid}
+.quad{border-radius:3px;padding:10px 12px;border:1px solid}
 .quad h3 small{font-weight:400;color:var(--muted)}
 .quad ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
 .quad li{display:flex;gap:8px;align-items:flex-start;line-height:1.35;overflow-wrap:anywhere}
@@ -81,27 +80,27 @@ h3{margin:0 0 6px;font-size:14px}
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--line);vertical-align:bottom}
 th small{display:block;font-weight:400}
-td{padding:6px;border-bottom:1px solid #f1f2f5}
+td{padding:6px;border-bottom:1px solid #e6ebeb}
 .c-n{width:36px}.c-num{width:112px}.c-q{width:170px}.c-x{width:36px}
-.x{border:0;background:transparent;color:#6b7280;font-size:18px;line-height:1;padding:4px 8px}
+.x{border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;padding:4px 8px}
 .x:hover{color:var(--red)}
-.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;border-radius:2px;padding:2px 8px;white-space:nowrap}
 .addbox{display:flex;gap:8px;margin-top:14px}
 .addbox input{flex:1}
 
 .guide summary{cursor:pointer;font-weight:600;font-size:15px}
 .guide dl{display:grid;grid-template-columns:140px 1fr;gap:10px 14px;line-height:1.5;margin:16px 0}
 .guide dt{font-weight:600}
-.guide dd{margin:0;color:#4b5563}
+.guide dd{margin:0;color:var(--muted)}
 .guide p{line-height:1.6;margin:8px 0}
 
-dialog{border:1px solid var(--line);border-radius:12px;padding:20px;max-width:420px;width:calc(100% - 32px)}
-dialog::backdrop{background:rgba(20,24,39,.45)}
+dialog{border:1px solid var(--line);border-radius:4px;padding:20px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(11,42,47,.45)}
 dialog h2{margin-bottom:8px}
 dialog p{color:var(--muted);line-height:1.5;margin:0 0 12px}
 dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#141827;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:20}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:3px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:20}
 #toast.show{opacity:1}
 
 @media (max-width:1180px){.matrix{grid-template-columns:minmax(0,1fr)}.quads{display:grid;grid-template-columns:1fr 1fr}}
@@ -113,7 +112,7 @@ dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   .guide dd{margin-bottom:10px}
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   table,tbody{display:block}
-  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;position:relative}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;border:1px solid var(--line);border-radius:3px;padding:12px;margin-bottom:12px;position:relative}
   td{display:block;border:0;padding:0;width:auto!important}
   td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
   td.c-n{display:none}
@@ -201,8 +200,8 @@ const KEY = 'matriz-valor-esfuerzo-v1';
 const RICE_KEY = 'priorizador-rice-v1';
 const QUADS = {
   qw:   {name: 'Quick wins',       hint: 'Hazlas ya',               bg: '#dcfce7', line: '#86efac', ink: '#166534'},
-  big:  {name: 'Grandes apuestas', hint: 'Planifícalas',            bg: '#e0e7ff', line: '#a5b4fc', ink: '#3730a3'},
-  fill: {name: 'Rellenos',         hint: 'Si sobra tiempo',         bg: '#f3f4f6', line: '#d1d5db', ink: '#374151'},
+  big:  {name: 'Grandes apuestas', hint: 'Planifícalas',            bg: '#dfeced', line: '#8db8bd', ink: '#004a53'},
+  fill: {name: 'Rellenos',         hint: 'Si sobra tiempo',         bg: '#edf0f0', line: '#c3cdce', ink: '#3d4a4d'},
   pit:  {name: 'Pozos de tiempo',  hint: 'Evítalas o replantéalas', bg: '#fee2e2', line: '#fca5a5', ink: '#991b1b'}
 };
 const ORDER = ['qw', 'big', 'fill', 'pit'];
@@ -281,7 +280,7 @@ function pointToCell(clientX, clientY, strict) {
 /* ============ Pantalla ============ */
 function renderSide() {
   $('side').innerHTML = `
-    <a class="back" href="../">← PM Toolkit</a>
+    <a class="back" href="../"><img src="../assets/logo.svg" alt="" width="22" height="22">PM Toolkit</a>
     <div class="brand">Matriz <b>Valor / Esfuerzo</b><small>Qué hacer primero</small></div>
     <div class="proj">
       <label for="listSel">Matriz</label>
@@ -304,16 +303,16 @@ function boardSVG(list, showNames) {
   // El nombre de cada cuadrante va fuera de la matriz, para que nunca lo tape un punto
   const qlabel = (k, x, y, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${QUADS[k].ink}"><tspan font-size="14" font-weight="700">${QUADS[k].name}</tspan><tspan font-size="12"> · ${QUADS[k].hint}</tspan></text>`;
   let s = rect('qw', l, t) + rect('big', l + hw, t) + rect('fill', l, t + hh) + rect('pit', l + hw, t + hh);
-  s += `<line x1="${l + hw}" y1="${t}" x2="${l + hw}" y2="${t + h}" stroke="#9ca3af" stroke-dasharray="4 4"/>`;
-  s += `<line x1="${l}" y1="${t + hh}" x2="${l + w}" y2="${t + hh}" stroke="#9ca3af" stroke-dasharray="4 4"/>`;
+  s += `<line x1="${l + hw}" y1="${t}" x2="${l + hw}" y2="${t + h}" stroke="#8a999b" stroke-dasharray="4 4"/>`;
+  s += `<line x1="${l}" y1="${t + hh}" x2="${l + w}" y2="${t + hh}" stroke="#8a999b" stroke-dasharray="4 4"/>`;
   s += qlabel('qw', l, t - 14, 'start') + qlabel('big', l + w, t - 14, 'end');
   s += qlabel('fill', l, t + h + 42, 'start') + qlabel('pit', l + w, t + h + 42, 'end');
   for (let i = 1; i <= 10; i++) {
-    s += `<text x="${l - 8}" y="${yOf(i) + 4}" text-anchor="end" font-size="11" fill="#6b7280">${i}</text>`;
-    s += `<text x="${xOf(i)}" y="${t + h + 18}" text-anchor="middle" font-size="11" fill="#6b7280">${i}</text>`;
+    s += `<text x="${l - 8}" y="${yOf(i) + 4}" text-anchor="end" font-size="11" fill="#566467">${i}</text>`;
+    s += `<text x="${xOf(i)}" y="${t + h + 18}" text-anchor="middle" font-size="11" fill="#566467">${i}</text>`;
   }
-  s += `<text transform="translate(20 ${t + hh}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2330">Valor →</text>`;
-  s += `<text x="${l + hw}" y="${t + h + 68}" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2330">Esfuerzo →</text>`;
+  s += `<text transform="translate(20 ${t + hh}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#132023">Valor →</text>`;
+  s += `<text x="${l + hw}" y="${t + h + 68}" text-anchor="middle" font-size="13" font-weight="600" fill="#132023">Esfuerzo →</text>`;
 
   // Si varias iniciativas caen en la misma casilla, se apilan en vertical
   const cells = {};
@@ -328,9 +327,9 @@ function boardSVG(list, showNames) {
       s += `<g class="dot" data-id="${x.id}" tabindex="0" role="button" transform="translate(${cx} ${cy})" aria-label="${n}. ${esc(name)}: valor ${x.value}, esfuerzo ${x.effort}, ${QUADS[quad(x)].name}. Muévela con las flechas.">
         <title>${esc(name)}</title>
         <circle r="22" fill="#fff" fill-opacity="0"/>
-        <circle class="face" r="13" fill="#4f46e5" stroke="#fff" stroke-width="2"/>
+        <circle class="face" r="13" fill="#00606b" stroke="#fff" stroke-width="2"/>
         <text text-anchor="middle" dy="4" font-size="11" font-weight="700" fill="#fff">${n}</text>
-        ${showNames ? `<text x="${toLeft ? -18 : 18}" dy="4" text-anchor="${toLeft ? 'end' : 'start'}" font-size="11.5" fill="#1f2330" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(short)}</text>` : ''}
+        ${showNames ? `<text x="${toLeft ? -18 : 18}" dy="4" text-anchor="${toLeft ? 'end' : 'start'}" font-size="11.5" fill="#132023" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(short)}</text>` : ''}
       </g>`;
     });
   }
@@ -354,7 +353,7 @@ function renderQuads() {
   </div>`).join('');
 }
 
-const qTag = x => { const k = quad(x); return k ? `<span class="tag" style="background:${QUADS[k].bg};color:${QUADS[k].ink}">${QUADS[k].name}</span>` : '<span class="tag" style="color:#6b7280">Sin colocar</span>'; };
+const qTag = x => { const k = quad(x); return k ? `<span class="tag" style="background:${QUADS[k].bg};color:${QUADS[k].ink}">${QUADS[k].name}</span>` : '<span class="tag" style="color:#566467">Sin colocar</span>'; };
 
 function renderTable() {
   const list = L();
@@ -520,7 +519,7 @@ async function exportPNG() {
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   const font = (size, weight) => `${weight} ${size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
   const fit = (s, max) => { if (ctx.measureText(s).width <= max) return s; while (s.length > 1 && ctx.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; };
-  ctx.fillStyle = '#1f2330'; ctx.font = font(20, 700);
+  ctx.fillStyle = '#132023'; ctx.font = font(20, 700);
   ctx.fillText(fit(list.name, W - 40), 20, 36);
   ctx.drawImage(img, 0, 56, 640, 600);
   const g = grouped(list);
@@ -529,15 +528,15 @@ async function exportPNG() {
     if (y > H - 30) break;
     ctx.fillStyle = QUADS[k].ink; ctx.font = font(15, 700);
     ctx.fillText(QUADS[k].name, 664, y); y += 22;
-    ctx.font = font(13, 400); ctx.fillStyle = '#1f2330';
-    if (!g[k].length) { ctx.fillStyle = '#6b7280'; ctx.fillText('Ninguna', 664, y); y += 20; }
+    ctx.font = font(13, 400); ctx.fillStyle = '#132023';
+    if (!g[k].length) { ctx.fillStyle = '#566467'; ctx.fillText('Ninguna', 664, y); y += 20; }
     for (const x of g[k]) {
-      if (y > H - 30) { ctx.fillStyle = '#6b7280'; ctx.fillText('…', 664, y); y += 20; break; }
+      if (y > H - 30) { ctx.fillStyle = '#566467'; ctx.fillText('…', 664, y); y += 20; break; }
       ctx.fillText(fit(`${list.items.indexOf(x) + 1}. ${label(x)}`, W - 684), 664, y); y += 20;
     }
     y += 12;
   }
-  ctx.fillStyle = '#6b7280'; ctx.font = font(12, 400);
+  ctx.fillStyle = '#566467'; ctx.font = font(12, 400);
   ctx.fillText('Hecho con PM Toolkit · paepsilon.github.io/pm-toolkit', 664, H - 16);
   c.toBlob(b => b ? download(slug(list.name) + '.png', b) : toast('No se ha podido crear la imagen en este navegador'), 'image/png');
 }
@@ -675,6 +674,6 @@ $('fileIn').addEventListener('change', async e => {
 load();
 render();
 </script>
-<script data-goatcounter="https://pm-toolkit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://pm-toolkit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

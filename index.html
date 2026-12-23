@@ -6,6 +6,7 @@
 <title>PM Toolkit · Herramientas gratuitas de Product Management</title>
 <meta name="description" content="Herramientas gratuitas y en español para Product Managers. Funcionan en tu navegador: tus datos no salen de tu equipo.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b2a2f">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://paepsilon.github.io/pm-toolkit/">
 <meta property="og:title" content="PM Toolkit · Herramientas gratuitas de Product Management">
@@ -14,79 +15,125 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-:root{--bg:#f5f6fa;--ink:#1f2330;--muted:#6b7280;--line:#e5e7eb;--accent:#4f46e5;--accent-soft:#eef2ff}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.hero{background:#141827;color:#fff;padding:64px 20px 72px;text-align:center}
-.hero h1{margin:0 0 12px;font-size:clamp(30px,5vw,46px)}
-.hero h1 b{color:#a5b4fc}
-.hero p{margin:0 auto;max-width:620px;color:#c4c8d6;font-size:18px}
-.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.pill{background:#1f2437;border:1px solid #2c3350;border-radius:999px;padding:6px 14px;font-size:13px;color:#d6d9e3}
-main{max-width:1040px;margin:-36px auto 0;padding:0 20px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-a.tool:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,24,39,.08);border-color:#c7d2fe}
-.icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:22px}
-.tool h2{margin:6px 0 0;font-size:18px}
-.tool p{margin:0;color:var(--muted);font-size:14px;flex:1}
-.go{color:var(--accent);font-weight:600;font-size:14px}
-.soon{opacity:.6;border-style:dashed}
-.badge{align-self:flex-start;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;background:#f3f4f6;color:var(--muted);border-radius:6px;padding:2px 8px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
-</style>
+<link rel="preload" href="assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/marca.css">
+<link rel="stylesheet" href="assets/portada.css">
 </head>
 <body>
-<section class="hero">
-  <img src="assets/logo.svg" alt="" width="72" height="72" style="display:block;margin:0 auto 18px">
-  <h1>PM <b>Toolkit</b></h1>
-  <p>Herramientas gratuitas y en español para Product Managers y equipos de producto.</p>
-  <div class="pills"><span class="pill">✓ Gratis</span><span class="pill">✓ Sin registro</span><span class="pill">✓ Tus datos no salen de tu navegador</span></div>
-</section>
+<header class="top wrap">
+  <a class="logo" href="./" aria-label="PM Toolkit, inicio"><img src="assets/logo.svg" alt="" width="32" height="32">PM Toolkit</a>
+  <nav aria-label="Principal">
+    <a href="#recorrido">Todas las herramientas</a>
+    <a href="https://github.com/paepsilon/pm-toolkit">Código en GitHub</a>
+  </nav>
+</header>
 
 <main>
-  <div class="grid">
-    <a class="tool" href="lean-inception-original/">
-      <div class="icon">🧭</div>
-      <h2>Lean Inception Original</h2>
-      <p>Las 9 actividades del método original de Paulo Caroli: visión, personas, funcionalidades, secuenciador con validación de reglas y Canvas MVP.</p>
-      <span class="go">Abrir herramienta →</span>
-    </a>
-    <a class="tool" href="priorizador-rice/">
-      <div class="icon">📊</div>
-      <h2>Priorizador RICE</h2>
-      <p>Puntúa tus iniciativas por alcance, impacto, confianza y esfuerzo, y obtén un ranking que puedes exportar a Excel.</p>
-      <span class="go">Abrir herramienta →</span>
-    </a>
-    <a class="tool" href="matriz-valor-esfuerzo/">
-      <div class="icon">🎯</div>
-      <h2>Matriz Valor / Esfuerzo</h2>
-      <p>Arrastra tus iniciativas a los cuatro cuadrantes y descubre tus quick wins. Trae las del Priorizador RICE y descarga la matriz como imagen.</p>
-      <span class="go">Abrir herramienta →</span>
-    </a>
-    <a class="tool" href="jobs-to-be-done/">
-      <div class="icon">🧭</div>
-      <h2>Jobs to be Done</h2>
-      <p>Escribe job stories y job statements con una lista de comprobación que te avisa si mencionas la solución, usas verbos vagos o mezclas criterios de éxito.</p>
-      <span class="go">Abrir herramienta →</span>
-    </a>
-    <a class="tool" href="generador-okrs/">
-      <div class="icon">🏁</div>
-      <h2>Generador de OKRs</h2>
-      <p>Escribe objetivos y resultados clave con una lista de comprobación que te avisa si mides tareas en vez de resultados, y sigue el progreso de cada uno.</p>
-      <span class="go">Abrir herramienta →</span>
-    </a>
-    <a class="tool" href="roadmap-now-next-later/">
-      <div class="icon">🗺️</div>
-      <h2>Roadmap Now / Next / Later</h2>
-      <p>Ordena tus iniciativas por prioridad y no por fechas, une cada una al resultado que buscas y descarga el roadmap como imagen.</p>
-      <span class="go">Abrir herramienta →</span>
-    </a>
-  </div>
+  <section class="intro wrap">
+    <h1>Caja de herramientas para equipos de producto</h1>
+    <p>Seis métodos de trabajo listos para usar en el navegador. Gratis, en español y sin crear cuenta. Prueba cada uno aquí mismo antes de abrirlo.</p>
+  </section>
+
+  <section class="caja" id="caja" aria-roledescription="carrusel" aria-label="Herramientas">
+    <div class="barra wrap">
+      <div class="indice" id="indice"></div>
+      <div class="flechas" id="flechas" hidden>
+        <button type="button" data-paso="-1" aria-label="Herramienta anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+        <button type="button" data-paso="1" aria-label="Herramienta siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="pista" id="pista">
+      <article class="ficha" data-corto="Jobs to be Done" data-demo="jtbd">
+        <div class="texto">
+          <h2>Jobs to be Done</h2>
+          <p>Escribe job stories y job statements. La lista de comprobación te avisa si mencionas la solución, usas verbos vagos o mezclas criterios de éxito.</p>
+          <a class="abrir" href="jobs-to-be-done/">Abrir Jobs to be Done</a>
+        </div>
+        <div class="demo"></div>
+      </article>
+
+      <article class="ficha" data-corto="Lean Inception" data-demo="lean">
+        <div class="texto">
+          <h2>Lean Inception Original</h2>
+          <p>Las 9 actividades del método de Paulo Caroli, de la visión del producto al Canvas MVP, con un secuenciador que valida las reglas de cada ola.</p>
+          <a class="abrir" href="lean-inception-original/">Abrir Lean Inception</a>
+        </div>
+        <div class="demo"></div>
+      </article>
+
+      <article class="ficha" data-corto="OKRs" data-demo="okr">
+        <div class="texto">
+          <h2>Generador de OKRs</h2>
+          <p>Escribe objetivos y resultados clave, comprueba que mides resultados en vez de tareas y sigue el progreso de cada uno.</p>
+          <a class="abrir" href="generador-okrs/">Abrir Generador de OKRs</a>
+        </div>
+        <div class="demo"></div>
+      </article>
+
+      <article class="ficha" data-corto="RICE" data-demo="rice" data-inicial>
+        <div class="texto">
+          <h2>Priorizador RICE</h2>
+          <p>Puntúa tus iniciativas por alcance, impacto, confianza y esfuerzo. El ranking se ordena mientras escribes y lo puedes llevar a Excel.</p>
+          <a class="abrir" href="priorizador-rice/">Abrir Priorizador RICE</a>
+        </div>
+        <div class="demo"></div>
+      </article>
+
+      <article class="ficha" data-corto="Valor / Esfuerzo" data-demo="matriz">
+        <div class="texto">
+          <h2>Matriz Valor&nbsp;/&nbsp;Esfuerzo</h2>
+          <p>Arrastra tus iniciativas a los cuatro cuadrantes y encuentra los quick wins. Trae las del Priorizador RICE y descarga la matriz como imagen.</p>
+          <a class="abrir" href="matriz-valor-esfuerzo/">Abrir Matriz Valor / Esfuerzo</a>
+        </div>
+        <div class="demo"></div>
+      </article>
+
+      <article class="ficha" data-corto="Roadmap" data-demo="roadmap">
+        <div class="texto">
+          <h2>Roadmap Now&nbsp;/ Next&nbsp;/ Later</h2>
+          <p>Ordena tus iniciativas por prioridad y no por fechas, une cada una al resultado que buscas y descarga el roadmap como imagen.</p>
+          <a class="abrir" href="roadmap-now-next-later/">Abrir Roadmap</a>
+        </div>
+        <div class="demo"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="recorrido wrap" id="recorrido">
+    <div class="cab">
+      <h2>Del problema al roadmap</h2>
+      <p>Puedes usar cada herramienta por separado o encadenarlas: las iniciativas que puntúas en RICE pasan a la matriz y al roadmap, y tus OKRs aparecen como objetivos al planificar.</p>
+    </div>
+    <table>
+      <thead><tr><th>Momento</th><th>Herramienta</th><th>Recibe datos de</th><th>Exporta a</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="2" scope="rowgroup">Entender</th><td><a href="jobs-to-be-done/">Jobs to be Done</a></td><td class="nada">Empieza de cero</td><td>Markdown, CSV, JSON</td></tr>
+        <tr><td><a href="lean-inception-original/">Lean Inception Original</a></td><td class="nada">Empieza de cero</td><td>Markdown, JSON</td></tr>
+        <tr class="corte"><th scope="rowgroup">Fijar el rumbo</th><td><a href="generador-okrs/">Generador de OKRs</a></td><td class="nada">Empieza de cero</td><td>Markdown, CSV, JSON</td></tr>
+        <tr class="corte"><th rowspan="2" scope="rowgroup">Priorizar</th><td><a href="priorizador-rice/">Priorizador RICE</a></td><td class="nada">Empieza de cero</td><td>CSV, JSON</td></tr>
+        <tr><td><a href="matriz-valor-esfuerzo/">Matriz Valor / Esfuerzo</a></td><td>Priorizador RICE</td><td>PNG, CSV, JSON</td></tr>
+        <tr class="corte"><th scope="rowgroup">Planificar</th><td><a href="roadmap-now-next-later/">Roadmap Now / Next / Later</a></td><td>Priorizador RICE, Generador de OKRs</td><td>PNG, Markdown, CSV, JSON</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="datos">
+    <div class="wrap">
+      <h2>Tus datos se quedan en tu navegador</h2>
+      <div>
+        <p>Lo que escribes se guarda en este navegador y no se envía a ningún servidor. Si cambias de equipo o quieres compartirlo, descarga una copia en JSON desde cualquier herramienta e impórtala donde la necesites.</p>
+        <p>Contamos las visitas y qué botones se usan de forma anónima y sin cookies, con GoatCounter. Nunca el contenido.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>Hecho con cariño para la comunidad de producto · Código abierto<br><small>Contamos las visitas de forma anónima y sin cookies (GoatCounter). Lo que escribes en las herramientas nunca sale de tu navegador.</small></footer>
-<script data-goatcounter="https://pm-toolkit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<footer class="wrap">
+  <span>Hecho con cariño para la comunidad de producto</span>
+  <a href="https://github.com/paepsilon/pm-toolkit">Código abierto en GitHub</a>
+</footer>
+<script src="assets/portada.js"></script>
+<script data-goatcounter="https://pm-toolkit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

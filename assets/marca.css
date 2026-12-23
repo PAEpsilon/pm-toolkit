@@ -1,0 +1,26 @@
+/* Marca de PM Toolkit: tipografía y colores comunes a la portada y a las herramientas.
+   La guía de uso está en brand/README.md */
+@font-face{
+  font-family:Archivo;
+  src:url(fuentes/archivo.woff2) format("woff2");
+  font-weight:100 900;
+  font-stretch:62% 125%;
+  font-display:swap;
+}
+:root{
+  --font:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  /* Superficies claras */
+  --bg:#edf0f0; --panel:#fff; --ink:#132023; --muted:#566467; --line:#d3dbdb; --line-strong:#aebabb;
+
+  /* Petróleo: color de marca y de todo lo que se puede pulsar */
+  --accent:#00606b; --accent-hover:#004a53; --accent-soft:#dfeced; --accent-line:#8db8bd; --focus:#008796;
+
+  /* Superficies oscuras */
+  --dark:#0b2a2f; --dark-2:#12383e; --dark-line:#2a555c; --dark-line-strong:#4b7a82; --dark-ink:#d3dfe0; --dark-muted:#9cb4b7;
+
+  /* Amarillo: solo para señalar una cosa a la vez */
+  --signal:#ffc21a;
+
+  --red:#c42b1c;
+}

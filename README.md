@@ -19,3 +19,7 @@ Herramientas gratuitas y en español para Product Managers y equipos de producto
 ## Uso en local
 
 No hace falta instalar nada: abre `index.html` en el navegador.
+
+## Marca
+
+Los colores y la tipografía comunes están en `assets/marca.css`. La guía de uso (logo, color, tipografía y tono) está en [`brand/`](brand/).
